@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>Shop P&amp;L — Profit &amp; Loss Tracker</title>
+  <title>Shop P&amp;L — Profit &amp; Loss + Diary Scanner</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -28,6 +28,8 @@
       --warning-light: #fef3c7;
       --info: #2563eb;
       --info-light: #dbeafe;
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
       --bg: #f1f5f9;
       --surface: #ffffff;
       --surface-2: #f8fafc;
@@ -69,177 +71,90 @@
       max-width: 960px;
       margin: 0 auto;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 36px; height: 36px; border-radius: 10px;
       background: rgba(255,255,255,0.18);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 18px;
     }
     .brand h1 { font-size: 17px; font-weight: 700; line-height: 1.2; }
     .brand small { font-size: 11px; opacity: 0.85; display: block; }
     .header-actions { display: flex; gap: 8px; align-items: center; }
     .icon-btn {
       background: rgba(255,255,255,0.16);
-      border: none;
-      color: #fff;
-      border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+      border: none; color: #fff; border-radius: 10px;
+      padding: 7px 11px; font-size: 12px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
     }
     .icon-btn:active { transform: scale(0.96); background: rgba(255,255,255,0.26); }
 
     /* Install Banner */
     .install-banner {
-      display: none;
-      background: #0f172a;
-      color: #fff;
-      padding: 10px 16px;
-      font-size: 13px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      display: none; background: #0f172a; color: #fff;
+      padding: 10px 16px; font-size: 13px;
+      align-items: center; justify-content: space-between; gap: 10px;
     }
     .install-banner.show { display: flex; }
     .install-banner button {
-      background: #10b981;
-      color: #fff;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
-      white-space: nowrap;
+      background: #10b981; color: #fff; border: none;
+      padding: 6px 12px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer;
     }
 
-    /* Main Container */
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 14px 14px 20px;
-    }
-
-    /* Views */
+    .container { max-width: 960px; margin: 0 auto; padding: 14px 14px 20px; }
     .view { display: none; animation: fadeIn 0.18s ease-out; }
     .view.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     /* Period Selector Bar */
     .period-bar {
-      background: var(--surface);
-      border-radius: var(--radius);
-      padding: 10px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      background: var(--surface); border-radius: var(--radius);
+      padding: 10px; box-shadow: var(--shadow); margin-bottom: 14px;
+      display: flex; flex-direction: column; gap: 10px;
     }
     .pill-group {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: var(--bg);
-      padding: 4px;
-      border-radius: 12px;
-      gap: 4px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      background: var(--bg); padding: 4px; border-radius: 12px; gap: 4px;
     }
+    .pill-group.two { grid-template-columns: repeat(2, 1fr); }
     .pill {
-      border: none;
-      background: transparent;
-      padding: 8px 6px;
-      border-radius: 9px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.15s;
+      border: none; background: transparent; padding: 8px 6px;
+      border-radius: 9px; font-size: 12px; font-weight: 600;
+      color: var(--text-muted); cursor: pointer; transition: all 0.15s;
     }
-    .pill.active {
-      background: var(--surface);
-      color: var(--primary-dark);
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-    }
-    .period-selectors {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
+    .pill.active { background: var(--surface); color: var(--primary-dark); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .period-selectors { display: flex; gap: 8px; align-items: center; }
     .period-selectors select {
-      flex: 1;
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
+      flex: 1; padding: 8px 10px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      font-size: 13px; font-weight: 600; color: var(--text);
     }
 
     /* Hero Profit/Loss Card */
     .hero-card {
-      border-radius: 20px;
-      padding: 18px;
-      color: #fff;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.22);
-      position: relative;
-      overflow: hidden;
+      border-radius: 20px; padding: 18px; color: #fff; margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.22); position: relative; overflow: hidden;
     }
     .hero-card.profit { background: linear-gradient(135deg, #047857 0%, #10b981 100%); }
     .hero-card.loss { background: linear-gradient(135deg, #be123c 0%, #f43f5e 100%); box-shadow: 0 8px 20px rgba(225, 29, 72, 0.22); }
     .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .hero-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; opacity: 0.9; font-weight: 600; }
     .hero-badge {
-      background: rgba(255,255,255,0.2);
-      padding: 4px 10px;
-      border-radius: 99px;
-      font-size: 11px;
-      font-weight: 700;
-      backdrop-filter: blur(4px);
+      background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 99px;
+      font-size: 11px; font-weight: 700; backdrop-filter: blur(4px);
     }
     .hero-amount { font-size: 32px; font-weight: 800; margin: 6px 0 10px; letter-spacing: -0.5px; }
     .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 12px;
-      opacity: 0.95;
-      border-top: 1px solid rgba(255,255,255,0.2);
-      padding-top: 10px;
+      display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; opacity: 0.95;
+      border-top: 1px solid rgba(255,255,255,0.2); padding-top: 10px;
     }
-    .hero-meta span strong { font-weight: 700; }
 
     /* KPI Grid */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    @media (min-width: 700px) {
-      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
-    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (min-width: 700px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
     .kpi-card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      padding: 13px;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(226, 232, 240, 0.7);
+      background: var(--surface); border-radius: var(--radius); padding: 13px;
+      box-shadow: var(--shadow); border: 1px solid rgba(226, 232, 240, 0.7);
     }
     .kpi-title { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
     .kpi-val { font-size: 19px; font-weight: 800; margin-top: 4px; color: var(--text); }
@@ -250,145 +165,72 @@
     .text-amber { color: var(--warning); }
 
     /* Quick Actions */
-    .quick-actions {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .quick-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
     .qa-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 6px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text);
-      box-shadow: var(--shadow);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+      cursor: pointer; font-size: 11px; font-weight: 700; color: var(--text); box-shadow: var(--shadow);
     }
     .qa-btn:active { transform: scale(0.96); }
-    .qa-ico {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-    }
+    .qa-ico { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
 
     /* Cards & Charts */
     .card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      padding: 15px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
-      border: 1px solid rgba(226, 232, 240, 0.7);
+      background: var(--surface); border-radius: var(--radius); padding: 15px;
+      box-shadow: var(--shadow); margin-bottom: 14px; border: 1px solid rgba(226, 232, 240, 0.7);
     }
-    .card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      gap: 8px;
-    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
     .card-title { font-size: 15px; font-weight: 700; }
     .chart-box { position: relative; height: 230px; width: 100%; }
     .chart-box-sm { position: relative; height: 220px; width: 100%; }
+    .charts-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 768px) { .charts-grid { grid-template-columns: 1.5fr 1fr; } }
 
-    .charts-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-    @media (min-width: 768px) {
-      .charts-grid { grid-template-columns: 1.5fr 1fr; }
-    }
-
-    /* Lists & Search */
-    .toolbar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
+    /* Inputs & Lists */
+    .toolbar { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .input, select.input, textarea.input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 14px;
-      color: var(--text);
-      font-family: inherit;
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface);
+      font-size: 14px; color: var(--text); font-family: inherit;
     }
     .input:focus { outline: 2px solid rgba(5,150,105,0.25); border-color: var(--primary); }
     .search-input { flex: 1; min-width: 160px; }
 
     .entry-list { display: flex; flex-direction: column; gap: 10px; }
     .entry-item {
-      background: var(--surface);
-      border-radius: 14px;
-      padding: 13px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
+      background: var(--surface); border-radius: 14px; padding: 13px;
+      box-shadow: var(--shadow); border: 1px solid var(--border);
     }
     .entry-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .entry-name { font-size: 15px; font-weight: 700; }
     .entry-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 99px;
-      font-size: 11px;
-      font-weight: 700;
-    }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; }
     .badge-green { background: var(--primary-light); color: var(--primary-dark); }
     .badge-red { background: var(--danger-light); color: var(--danger); }
     .badge-blue { background: var(--info-light); color: var(--info); }
     .badge-amber { background: var(--warning-light); color: var(--warning); }
+    .badge-purple { background: var(--purple-light); color: var(--purple); }
     .badge-gray { background: #e2e8f0; color: #334155; }
 
     .entry-nums {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-      font-size: 12px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 12px;
     }
     .entry-nums div span { display: block; font-size: 10px; color: var(--text-muted); text-transform: uppercase; }
     .entry-nums div strong { font-size: 13px; }
-    .entry-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 10px;
-    }
+    .entry-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
 
     /* Buttons */
     .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      border: none; border-radius: 10px; padding: 10px 14px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       transition: transform 0.1s;
     }
     .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
     .btn-secondary { background: #e2e8f0; color: var(--text); }
     .btn-danger { background: var(--danger-light); color: var(--danger); }
     .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
@@ -397,179 +239,144 @@
 
     /* Upload Dropzone */
     .dropzone {
-      border: 2px dashed #94a3b8;
-      border-radius: 16px;
-      padding: 24px 16px;
-      text-align: center;
-      background: var(--surface-2);
-      cursor: pointer;
-      transition: all 0.2s;
+      border: 2px dashed #94a3b8; border-radius: 16px; padding: 22px 14px;
+      text-align: center; background: var(--surface-2); cursor: pointer; transition: all 0.2s;
     }
+    .dropzone.purple-zone { border-color: #a78bfa; background: #f5f3ff; }
     .dropzone.dragover { border-color: var(--primary); background: var(--primary-light); }
-    .dropzone-icon { font-size: 36px; margin-bottom: 8px; }
+    .dropzone-icon { font-size: 34px; margin-bottom: 6px; }
     .dropzone h3 { font-size: 15px; margin-bottom: 4px; }
     .dropzone p { font-size: 12px; color: var(--text-muted); }
 
-    /* Mapping & Preview Table */
-    .map-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin: 12px 0;
+    /* Photo Queue Thumbnails */
+    .thumb-strip {
+      display: flex; gap: 10px; overflow-x: auto; padding: 8px 2px; margin-top: 10px;
     }
+    .thumb-card {
+      position: relative; flex: 0 0 88px; height: 112px; border-radius: 10px;
+      overflow: hidden; border: 2px solid var(--border); background: #0f172a; cursor: pointer;
+    }
+    .thumb-card img { width: 100%; height: 100%; object-fit: cover; }
+    .thumb-badge {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: rgba(15, 23, 42, 0.78); color: #fff;
+      font-size: 10px; font-weight: 700; text-align: center; padding: 2px 4px;
+    }
+    .thumb-del {
+      position: absolute; top: 3px; right: 3px; width: 20px; height: 20px;
+      border-radius: 50%; border: none; background: rgba(225, 29, 72, 0.9);
+      color: #fff; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      display: none; margin-top: 12px; background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+    }
+    .progress-wrap.show { display: block; }
+    .progress-bar-bg { height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-top: 8px; }
+    .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #7c3aed, #10b981); transition: width 0.25s; }
+
+    /* Checksum / Verification Box */
+    .verify-box {
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 10px;
+      font-size: 12px; line-height: 1.45;
+    }
+    .verify-ok { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+    .verify-warn { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+
+    /* Editable Review Table */
+    .map-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0; }
     @media (min-width: 640px) { .map-grid { grid-template-columns: repeat(4, 1fr); } }
     .map-field label { display: block; font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; margin-top: 10px; max-height: 320px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; margin-top: 10px; max-height: 400px; }
     table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
-    th { background: var(--surface-2); position: sticky; top: 0; font-weight: 700; color: var(--text-muted); }
+    th, td { padding: 6px 7px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { background: var(--surface-2); position: sticky; top: 0; font-weight: 700; color: var(--text-muted); z-index: 2; }
+    .cell-in {
+      border: 1px solid transparent; background: transparent; padding: 4px 5px;
+      border-radius: 6px; font-size: 12px; color: var(--text); font-family: inherit;
+    }
+    .cell-in:focus { border-color: var(--primary); background: #fff; outline: none; }
+    .cell-num { width: 68px; font-weight: 700; text-align: right; }
+    .cell-date { width: 114px; }
+    .cell-item { width: 155px; font-weight: 600; }
+    .cell-cat { width: 108px; }
 
-    /* Bottom Navigation (Android Material Style) */
+    /* Bottom Navigation */
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      position: fixed; bottom: 0; left: 0; right: 0;
       height: calc(var(--nav-height) + var(--safe-bottom));
       padding-bottom: var(--safe-bottom);
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      z-index: 50;
+      background: var(--surface); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr); z-index: 50;
       box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.06);
     }
     .nav-btn {
-      border: none;
-      background: transparent;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      color: var(--text-muted);
-      font-size: 10px;
-      font-weight: 600;
-      cursor: pointer;
+      border: none; background: transparent;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; color: var(--text-muted); font-size: 10px; font-weight: 600; cursor: pointer;
     }
     .nav-btn svg { width: 22px; height: 22px; stroke-width: 2; }
     .nav-btn.active { color: var(--primary); }
     .nav-btn.active .nav-pill {
-      background: var(--primary-light);
-      padding: 3px 14px;
-      border-radius: 99px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: var(--primary-light); padding: 3px 14px; border-radius: 99px;
+      display: flex; align-items: center; justify-content: center;
     }
     .nav-pill { padding: 3px 14px; border-radius: 99px; transition: background 0.15s; }
 
     /* Floating Action Button */
     .fab {
-      position: fixed;
-      right: 18px;
-      bottom: calc(var(--nav-height) + var(--safe-bottom) + 16px);
-      width: 56px;
-      height: 56px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #047857, #10b981);
-      color: #fff;
-      border: none;
-      font-size: 28px;
-      font-weight: 400;
-      box-shadow: 0 6px 20px rgba(5, 150, 105, 0.4);
-      cursor: pointer;
-      z-index: 45;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: fixed; right: 18px; bottom: calc(var(--nav-height) + var(--safe-bottom) + 16px);
+      width: 56px; height: 56px; border-radius: 18px;
+      background: linear-gradient(135deg, #047857, #10b981); color: #fff;
+      border: none; font-size: 28px; box-shadow: 0 6px 20px rgba(5, 150, 105, 0.4);
+      cursor: pointer; z-index: 45; display: flex; align-items: center; justify-content: center;
     }
     .fab:active { transform: scale(0.93); }
 
-    /* Modal / Bottom Sheet */
+    /* Modal / Lightbox */
     .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      z-index: 100;
-      align-items: flex-end;
-      justify-content: center;
-      backdrop-filter: blur(2px);
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
+      z-index: 100; align-items: flex-end; justify-content: center; backdrop-filter: blur(2px);
     }
     @media (min-width: 640px) { .modal-backdrop { align-items: center; } }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: var(--surface);
-      width: 100%;
-      max-width: 520px;
-      max-height: 92vh;
-      overflow-y: auto;
-      border-radius: 22px 22px 0 0;
-      padding: 18px 18px calc(20px + var(--safe-bottom));
-      animation: slideUp 0.2s ease-out;
+      background: var(--surface); width: 100%; max-width: 520px; max-height: 92vh;
+      overflow-y: auto; border-radius: 22px 22px 0 0;
+      padding: 18px 18px calc(20px + var(--safe-bottom)); animation: slideUp 0.2s ease-out;
     }
     @media (min-width: 640px) { .modal { border-radius: 20px; padding: 20px; } }
     @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .modal-head h2 { font-size: 17px; }
     .close-btn {
-      background: var(--bg);
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 18px;
-      cursor: pointer;
-      color: var(--text);
+      background: var(--bg); border: none; width: 32px; height: 32px;
+      border-radius: 50%; font-size: 18px; cursor: pointer; color: var(--text);
     }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .form-group { margin-bottom: 11px; }
     .form-group.full { grid-column: 1 / -1; }
     .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--text); }
     .live-calc {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin: 10px 0 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; margin: 10px 0 14px; display: flex; justify-content: space-between; align-items: center; font-size: 13px;
     }
 
     /* Toast */
     .toast {
-      position: fixed;
-      top: 72px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-10px);
-      background: #0f172a;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 99px;
-      font-size: 13px;
-      font-weight: 600;
-      z-index: 200;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
-      max-width: 90vw;
-      text-align: center;
+      position: fixed; top: 72px; left: 50%; transform: translateX(-50%) translateY(-10px);
+      background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 99px;
+      font-size: 13px; font-weight: 600; z-index: 200; opacity: 0; pointer-events: none;
+      transition: all 0.25s; box-shadow: 0 6px 20px rgba(0,0,0,0.25); max-width: 90vw; text-align: center;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .empty-state {
-      text-align: center;
-      padding: 32px 16px;
-      color: var(--text-muted);
-    }
+    .empty-state { text-align: center; padding: 32px 16px; color: var(--text-muted); }
     .empty-state h3 { color: var(--text); font-size: 16px; margin: 8px 0 4px; }
     .empty-state p { font-size: 13px; margin-bottom: 14px; }
 
-    /* Print Stylesheet for PDF P&L Report */
     @media print {
       .app-header, .bottom-nav, .fab, .quick-actions, .install-banner, .no-print { display: none !important; }
       body { background: #fff; padding: 0; }
@@ -600,11 +407,11 @@
         </div>
       </div>
       <div class="header-actions">
+        <button class="icon-btn" onclick="openDiaryScanner()" title="Scan Diary Photos">
+          <span>📷 Scan</span>
+        </button>
         <button class="icon-btn" onclick="exportExcelReport()" title="Export Excel">
           <span>⬇ Excel</span>
-        </button>
-        <button class="icon-btn" onclick="openModal('sale')" title="Add Sale">
-          <span>+ Sale</span>
         </button>
       </div>
     </div>
@@ -614,7 +421,6 @@
 
     <!-- ==================== VIEW 1: DASHBOARD ==================== -->
     <section id="view-dashboard" class="view active">
-      <!-- Period Switcher -->
       <div class="period-bar">
         <div class="pill-group">
           <button class="pill active" data-mode="month" onclick="setPeriodMode('month')">Monthly</button>
@@ -627,16 +433,16 @@
         </div>
       </div>
 
-      <!-- Empty Welcome Banner (only when 0 sales and 0 expenses) -->
+      <!-- Empty Welcome Banner -->
       <div id="welcomeCard" class="card" style="display:none; background:#ecfdf5; border-color:#a7f3d0;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
           <div>
             <strong style="color:#065f46; font-size:14px;">Welcome to Shop P&amp;L Tracker!</strong>
-            <p style="font-size:12px; color:#047857; margin-top:2px;">Add your first sale, import an Excel/PDF sheet, or load sample data to explore.</p>
+            <p style="font-size:12px; color:#047857; margin-top:2px;">Upload handwritten diary photos at month-end, import Excel/PDF, or add sales manually.</p>
           </div>
           <div style="display:flex; gap:8px;">
-            <button class="btn btn-primary btn-sm" onclick="loadDemoData()">Load Demo Data</button>
-            <button class="btn btn-outline btn-sm" onclick="switchView('import')">Import File</button>
+            <button class="btn btn-purple btn-sm" onclick="openDiaryScanner()">📷 Scan Diary</button>
+            <button class="btn btn-primary btn-sm" onclick="loadDemoData()">Load Demo</button>
           </div>
         </div>
       </div>
@@ -658,7 +464,7 @@
       <!-- 4 KPI Cards -->
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-title">Total Sales</div>
+          <div class="kpi-title">Total Sales (SP)</div>
           <div class="kpi-val text-blue" id="kpiSales">₹0</div>
           <div class="kpi-sub" id="kpiSalesCount">0 entries</div>
         </div>
@@ -668,7 +474,7 @@
           <div class="kpi-sub">Base buy rate</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-title">Cost Price</div>
+          <div class="kpi-title">Cost Price (CP)</div>
           <div class="kpi-val text-amber" id="kpiCostPrice">₹0</div>
           <div class="kpi-sub" id="kpiLandingDiff">Landed cost</div>
         </div>
@@ -681,6 +487,10 @@
 
       <!-- Quick Actions -->
       <div class="quick-actions no-print">
+        <button class="qa-btn" onclick="openDiaryScanner()">
+          <div class="qa-ico" style="background:#ede9fe;color:#7c3aed;">📷</div>
+          <span>Scan Diary</span>
+        </button>
         <button class="qa-btn" onclick="openModal('sale')">
           <div class="qa-ico" style="background:#d1fae5;color:#047857;">＋</div>
           <span>Add Sale</span>
@@ -689,13 +499,9 @@
           <div class="qa-ico" style="background:#ffe4e6;color:#e11d48;">🧾</div>
           <span>Expense</span>
         </button>
-        <button class="qa-btn" onclick="switchView('import')">
+        <button class="qa-btn" onclick="openFileImporter()">
           <div class="qa-ico" style="background:#dbeafe;color:#2563eb;">📄</div>
           <span>Excel / PDF</span>
-        </button>
-        <button class="qa-btn" onclick="window.print()">
-          <div class="qa-ico" style="background:#fef3c7;color:#d97706;">🖨</div>
-          <span>Print PDF</span>
         </button>
       </div>
 
@@ -706,22 +512,17 @@
             <div class="card-title" id="barChartTitle">Monthly P&amp;L Trend</div>
             <span class="badge badge-gray" id="barChartYearBadge">2026</span>
           </div>
-          <div class="chart-box">
-            <canvas id="trendChart"></canvas>
-          </div>
+          <div class="chart-box"><canvas id="trendChart"></canvas></div>
         </div>
-
         <div class="card">
           <div class="card-head">
-            <div class="card-title" id="donutTitle">Breakdown</div>
+            <div class="card-title">Breakdown</div>
             <select id="donutMode" class="input" style="width:auto;padding:4px 8px;font-size:12px;" onchange="renderCharts()">
               <option value="expense">Extra Expenses</option>
               <option value="category">Profit by Category</option>
             </select>
           </div>
-          <div class="chart-box-sm">
-            <canvas id="breakdownChart"></canvas>
-          </div>
+          <div class="chart-box-sm"><canvas id="breakdownChart"></canvas></div>
         </div>
       </div>
 
@@ -785,51 +586,138 @@
       <div id="expensesList" class="entry-list"></div>
     </section>
 
-    <!-- ==================== VIEW 4: IMPORT EXCEL / PDF ==================== -->
+    <!-- ==================== VIEW 4: SCAN DIARY / IMPORT EXCEL & PDF ==================== -->
     <section id="view-import" class="view">
-      <div class="card">
-        <div class="card-head">
-          <div class="card-title">Import from Excel, CSV, or PDF</div>
-          <button class="btn btn-outline btn-sm" onclick="downloadSampleExcel()">⬇ Sample Excel</button>
-        </div>
-
-        <div class="form-group">
-          <label>Import As</label>
-          <select id="importTarget" class="input" onchange="rebuildImportPreview()">
-            <option value="sales">Sales / Product P&amp;L (Purchase Cost, Cost Price, Selling Price)</option>
-            <option value="expenses">Extra Expenses (Rent, Bills, Transport, Staff)</option>
-          </select>
-        </div>
-
-        <div id="dropzone" class="dropzone" onclick="document.getElementById('fileInput').click()">
-          <div class="dropzone-icon">📂</div>
-          <h3>Tap to Select Excel (.xlsx / .csv) or PDF</h3>
-          <p>Supports multi-sheet Excel files, CSVs, and digital PDF invoices</p>
-          <input type="file" id="fileInput" accept=".xlsx,.xls,.csv,.pdf" style="display:none;" onchange="handleFileUpload(event)" />
-        </div>
-
-        <div id="pdfAiNotice" style="margin-top:10px; font-size:12px; color:var(--text-muted); background:var(--surface-2); padding:10px; border-radius:10px;">
-          <strong>PDF Tip:</strong> Digital PDFs are parsed offline automatically. For messy/scanned PDF bills, add your free Gemini API key in <strong>Settings</strong> for AI table extraction.
+      <!-- Mode Switcher inside Import -->
+      <div class="card" style="padding:10px;">
+        <div class="pill-group two">
+          <button class="pill active" id="tabBtnDiary" onclick="switchImportTab('diary')">📷 Diary Photo Scanner</button>
+          <button class="pill" id="tabBtnFile" onclick="switchImportTab('file')">📄 Excel / CSV / PDF</button>
         </div>
       </div>
 
-      <!-- Import Mapper & Preview Card -->
+      <!-- SUB-PANEL A: HANDWRITTEN DIARY PHOTO SCANNER -->
+      <div id="importPanelDiary">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Scan Handwritten Diary Pages</div>
+              <small style="color:var(--text-muted);">Reads Hindi/Marathi/English items, Left CP &amp; Right SP, brackets (&gt;), and dates</small>
+            </div>
+            <span class="badge badge-purple">Multi-Page AI</span>
+          </div>
+
+          <!-- Inline Gemini Key Setup (shown if key not saved yet) -->
+          <div id="inlineKeyBox" style="background:#fef3c7; border:1px solid #fcd34d; border-radius:12px; padding:11px; margin-bottom:12px; display:none;">
+            <div style="font-size:12px; font-weight:700; color:#92400e; margin-bottom:6px;">🔑 One-Time Setup: Paste Free Google AI Studio API Key</div>
+            <div style="display:flex; gap:6px;">
+              <input type="password" id="quickGeminiKey" class="input" style="padding:8px;font-size:13px;" placeholder="Paste AIza... key here" />
+              <button class="btn btn-primary btn-sm" onclick="saveQuickKey()">Save</button>
+            </div>
+            <div style="font-size:11px; color:#92400e; margin-top:5px;">Get a free key at <strong>aistudio.google.com/apikey</strong>. Saved privately on your phone only.</div>
+          </div>
+
+          <div class="form-grid" style="margin-bottom:10px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Item Name Language</label>
+              <select id="diaryLangMode" class="input" style="padding:8px;font-size:13px;">
+                <option value="english">English (e.g. Kurti, Saree, Pant)</option>
+                <option value="both">English + Hindi (e.g. Kurti / कुर्ती)</option>
+                <option value="original">Original Hindi / Marathi</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Fallback Date (if missing)</label>
+              <input type="date" id="diaryFallbackDate" class="input" style="padding:8px;font-size:13px;" />
+            </div>
+          </div>
+
+          <!-- Multi-Photo Picker & Camera -->
+          <div class="dropzone purple-zone" onclick="document.getElementById('diaryPhotoInput').click()">
+            <div class="dropzone-icon">📸</div>
+            <h3>Select Diary Photos (1 or Entire Month)</h3>
+            <p>Tap to pick multiple photos from Gallery or Camera in page order</p>
+            <input type="file" id="diaryPhotoInput" accept="image/*" multiple style="display:none;" onchange="handleDiaryPhotos(event)" />
+          </div>
+
+          <!-- Queued Photos Preview Strip -->
+          <div id="diaryQueueWrap" style="display:none; margin-top:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:13px;" id="diaryQueueCount">0 pages selected</strong>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-outline btn-sm" onclick="document.getElementById('diaryPhotoInput').click()">+ Add More</button>
+                <button class="btn btn-danger btn-sm" onclick="clearDiaryQueue()">Clear</button>
+              </div>
+            </div>
+            <div id="diaryThumbStrip" class="thumb-strip"></div>
+            <button id="startDiaryScanBtn" class="btn btn-purple btn-block" style="margin-top:8px;" onclick="scanAllDiaryPhotos()">
+              ✨ Read All Pages &amp; Extract CP / SP
+            </button>
+          </div>
+
+          <!-- Progress Bar -->
+          <div id="scanProgressWrap" class="progress-wrap">
+            <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
+              <span id="scanProgressText">Scanning page 1...</span>
+              <span id="scanProgressPct">0%</span>
+            </div>
+            <div class="progress-bar-bg"><div id="scanProgressFill" class="progress-bar-fill"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-PANEL B: EXCEL / CSV / PDF IMPORT -->
+      <div id="importPanelFile" style="display:none;">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Import from Excel, CSV, or PDF</div>
+            <button class="btn btn-outline btn-sm" onclick="downloadSampleExcel()">⬇ Sample Excel</button>
+          </div>
+
+          <div class="form-group">
+            <label>Import As</label>
+            <select id="importTarget" class="input" onchange="rebuildImportPreview()">
+              <option value="sales">Sales / Product P&amp;L (Purchase Cost, Cost Price, Selling Price)</option>
+              <option value="expenses">Extra Expenses (Rent, Bills, Transport, Staff)</option>
+            </select>
+          </div>
+
+          <div id="dropzone" class="dropzone" onclick="document.getElementById('fileInput').click()">
+            <div class="dropzone-icon">📂</div>
+            <h3>Tap to Select Excel (.xlsx / .csv) or PDF</h3>
+            <p>Supports multi-sheet Excel files, CSVs, and PDF bills</p>
+            <input type="file" id="fileInput" accept=".xlsx,.xls,.csv,.pdf" style="display:none;" onchange="handleFileUpload(event)" />
+          </div>
+        </div>
+      </div>
+
+      <!-- SHARED EDITABLE REVIEW & IMPORT CARD -->
       <div id="importPreviewCard" class="card" style="display:none;">
         <div class="card-head">
           <div>
-            <div class="card-title" id="importFileName">Loaded File</div>
-            <small style="color:var(--text-muted);" id="importRowCount">0 rows detected</small>
+            <div class="card-title" id="importFileName">Extracted Entries (Tap any cell to edit)</div>
+            <small style="color:var(--text-muted);" id="importRowCount">0 rows ready</small>
           </div>
           <select id="sheetSelector" class="input" style="width:auto;display:none;" onchange="loadSelectedSheet()"></select>
         </div>
 
-        <!-- Column Mapper (shown for Excel/CSV) -->
-        <div id="columnMapperWrap">
+        <!-- Diary Total Verification Checksum Banner -->
+        <div id="diaryVerifyBox" style="display:none;"></div>
+
+        <!-- Live Totals Bar for Selected Import Rows -->
+        <div id="importTotalsBar" style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px; background:var(--surface-2); padding:10px; border-radius:12px; border:1px solid var(--border); text-align:center;">
+          <div><div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;">Total CP</div><strong id="impSumCP" class="text-amber">₹0</strong></div>
+          <div><div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;">Total SP</div><strong id="impSumSP" class="text-blue">₹0</strong></div>
+          <div><div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;">Est. Profit</div><strong id="impSumProfit" class="text-green">₹0</strong></div>
+        </div>
+
+        <!-- Column Mapper (only for Excel/CSV) -->
+        <div id="columnMapperWrap" style="display:none;">
           <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:var(--primary-dark);">Match Your Columns</div>
           <div id="mapGrid" class="map-grid"></div>
         </div>
 
-        <!-- Preview Table -->
+        <!-- Editable Preview Table -->
         <div class="table-wrap">
           <table id="importPreviewTable">
             <thead id="importPreviewHead"></thead>
@@ -837,8 +725,9 @@
           </table>
         </div>
 
-        <div style="display:flex; gap:10px; margin-top:14px;">
-          <button class="btn btn-primary" style="flex:1;" onclick="commitImport()">✓ Import Selected Rows</button>
+        <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" id="addBlankRowBtn" onclick="addBlankImportRow()">+ Add Row</button>
+          <button class="btn btn-primary" style="flex:1;" onclick="commitImport()">✓ Save Selected to App</button>
           <button class="btn btn-secondary" onclick="clearImport()">Cancel</button>
         </div>
       </div>
@@ -867,21 +756,21 @@
       </div>
 
       <div class="card">
-        <div class="card-head"><div class="card-title">Optional AI PDF Scanner (Gemini API)</div></div>
+        <div class="card-head"><div class="card-title">AI Diary &amp; PDF Scanner (Gemini API Key)</div></div>
         <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">
-          Paste a Google AI Studio API key to extract purchase cost, selling price, and expenses from scanned or complex supplier PDFs. Stored locally on your device only.
+          Required for reading handwritten diary photos and scanned PDF bills. Free key from <strong>aistudio.google.com/apikey</strong>. Stored locally on your device only.
         </p>
         <div class="form-group">
-          <label>Gemini API Key (Optional)</label>
+          <label>Gemini API Key</label>
           <input type="password" id="setGeminiKey" class="input" placeholder="AIza..." />
         </div>
-        <button class="btn btn-secondary btn-block" onclick="saveSettings()">Save API Key</button>
+        <button class="btn btn-purple btn-block" onclick="saveSettings()">Save API Key</button>
       </div>
 
       <div class="card">
         <div class="card-head"><div class="card-title">Optional Cloud Sync (Firebase RTDB)</div></div>
         <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">
-          Sync data between Android phone &amp; laptop using your Firebase Realtime Database URL (e.g. <code>https://your-app-default-rtdb.firebaseio.com</code>).
+          Sync data between Android phone &amp; laptop using your Firebase Realtime Database URL.
         </p>
         <div class="form-group">
           <label>Firebase Realtime DB URL</label>
@@ -904,13 +793,6 @@
           <button class="btn btn-danger" onclick="clearAllData()">🗑 Reset All Data</button>
         </div>
         <input type="file" id="restoreInput" accept=".json" style="display:none;" onchange="restoreJSONBackup(event)" />
-      </div>
-
-      <div class="card" style="background:#f8fafc;">
-        <div class="card-title" style="margin-bottom:6px;">Install as Live Android App</div>
-        <p style="font-size:12px;color:var(--text-muted);line-height:1.5;">
-          Open your GitHub Pages link in <strong>Chrome on Android</strong> → tap the <strong>⋮ menu</strong> (top right) → tap <strong>"Add to Home screen"</strong> / <strong>"Install app"</strong>. It runs full-screen offline like a native Android app.
-        </p>
       </div>
     </section>
 
@@ -941,9 +823,9 @@
     </button>
     <button class="nav-btn" data-view="import" onclick="switchView('import')">
       <span class="nav-pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
       </span>
-      <span>Import</span>
+      <span>Scan/Import</span>
     </button>
     <button class="nav-btn" data-view="settings" onclick="switchView('settings')">
       <span class="nav-pill">
@@ -975,13 +857,14 @@
               <option value="Apparel"></option>
               <option value="Kids Wear"></option>
               <option value="Imitation Jewelry"></option>
-              <option value="Cosmetics"></option>
+              <option value="Blouse & Dress Material"></option>
+              <option value="Undergarments"></option>
               <option value="General"></option>
             </datalist>
           </div>
           <div class="form-group full">
             <label>Item / Bill Description</label>
-            <input type="text" id="saleItem" class="input" placeholder="e.g. Silk Saree Pack / Daily Counter Sales" required />
+            <input type="text" id="saleItem" class="input" placeholder="e.g. Silk Saree / Kurti" required />
           </div>
           <div class="form-group">
             <label>Quantity</label>
@@ -992,23 +875,22 @@
             <input type="number" id="salePurchaseCost" class="input" min="0" step="any" placeholder="Supplier rate" required oninput="syncCostPrice(); updateSalePreview();" />
           </div>
           <div class="form-group">
-            <label>Cost Price (Landed / unit)</label>
-            <input type="number" id="saleCostPrice" class="input" min="0" step="any" placeholder="Purchase + freight/GST" required oninput="costPriceTouched=true; updateSalePreview();" />
+            <label>Cost Price (CP / unit)</label>
+            <input type="number" id="saleCostPrice" class="input" min="0" step="any" placeholder="Landed cost" required oninput="costPriceTouched=true; updateSalePreview();" />
           </div>
           <div class="form-group">
-            <label>Selling Price (per unit)</label>
+            <label>Selling Price (SP / unit)</label>
             <input type="number" id="saleSellingPrice" class="input" min="0" step="any" placeholder="Customer price" required oninput="updateSalePreview()" />
           </div>
           <div class="form-group full">
-            <label>Extra Expense on this Item (Optional — auto-logged)</label>
-            <input type="number" id="saleExtraExpense" class="input" min="0" step="any" placeholder="e.g. 0 (optional alteration / delivery)" oninput="updateSalePreview()" />
+            <label>Extra Expense on this Item (Optional)</label>
+            <input type="number" id="saleExtraExpense" class="input" min="0" step="any" placeholder="0" oninput="updateSalePreview()" />
           </div>
           <div class="form-group full">
-            <label>Notes / Invoice # (Optional)</label>
-            <input type="text" id="saleNotes" class="input" placeholder="Supplier or customer note" />
+            <label>Notes (Optional)</label>
+            <input type="text" id="saleNotes" class="input" placeholder="Supplier or combo breakdown" />
           </div>
         </div>
-
         <div class="live-calc">
           <div>
             <div style="font-size:11px;color:var(--text-muted);">Estimated Profit / Loss</div>
@@ -1016,7 +898,6 @@
           </div>
           <span id="liveSaleMargin" class="badge badge-green">0% Margin</span>
         </div>
-
         <button type="submit" class="btn btn-primary btn-block">Save Entry</button>
       </form>
     </div>
@@ -1060,16 +941,26 @@
           <div class="form-group full">
             <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
               <input type="checkbox" id="expRecurring" style="width:18px;height:18px;" />
-              <span>Recurring Monthly Expense (auto-reusable each month)</span>
+              <span>Recurring Monthly Expense</span>
             </label>
           </div>
           <div class="form-group full">
             <label>Notes (Optional)</label>
-            <input type="text" id="expNotes" class="input" placeholder="Receipt number or details" />
+            <input type="text" id="expNotes" class="input" placeholder="Details" />
           </div>
         </div>
         <button type="submit" class="btn btn-primary btn-block">Save Expense</button>
       </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PHOTO ZOOM LIGHTBOX ==================== -->
+  <div id="photoModal" class="modal-backdrop" onclick="this.classList.remove('open')">
+    <div style="max-width:95vw; max-height:90vh; padding:10px; text-align:center;" onclick="event.stopPropagation()">
+      <img id="photoModalImg" src="" alt="Diary Page" style="max-width:100%; max-height:80vh; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.5);" />
+      <div style="margin-top:10px;">
+        <button class="btn btn-secondary btn-sm" onclick="document.getElementById('photoModal').classList.remove('open')">Close Photo</button>
+      </div>
     </div>
   </div>
 
@@ -1093,19 +984,20 @@
       }
     };
 
-    let periodMode = 'month'; // 'month' | 'year' | 'fy'
+    let periodMode = 'month';
     let costPriceTouched = false;
     let trendChartInstance = null;
     let breakdownChartInstance = null;
 
-    // Import temporary buffers
+    // Import & Diary Scanner Buffers
+    let diaryQueue = []; // { id, name, dataUrl, base64, status }
+    let diaryWrittenTotals = []; // { page, date, cp, sp }
     let importWorkbook = null;
     let importRawRows = [];
     let importHeaders = [];
     let importParsedRecords = [];
-    let importIsPdf = false;
+    let importSourceMode = 'diary'; // 'diary' | 'excel' | 'pdf'
 
-    // PDF.js worker setup
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
     }
@@ -1150,7 +1042,11 @@
       t.textContent = msg;
       t.classList.add('show');
       clearTimeout(t._timer);
-      t._timer = setTimeout(() => t.classList.remove('show'), 2600);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function escapeHTML(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
     // ==================== INITIALIZATION ====================
@@ -1158,15 +1054,14 @@
       const now = new Date();
       const mSel = document.getElementById('monthSelect');
       const ySel = document.getElementById('yearSelect');
-
       mSel.innerHTML = MONTHS.map((m, i) => `<option value="${i}" ${i === now.getMonth() ? 'selected' : ''}>${m}</option>`).join('');
-
       const curYear = now.getFullYear();
       let yHtml = '';
       for (let y = curYear + 1; y >= curYear - 5; y--) {
         yHtml += `<option value="${y}" ${y === curYear ? 'selected' : ''}>${y}</option>`;
       }
       ySel.innerHTML = yHtml;
+      document.getElementById('diaryFallbackDate').value = todayISO();
     }
 
     function syncSettingsUI() {
@@ -1175,14 +1070,22 @@
       document.getElementById('setCurrency').value = state.settings.currency || '₹';
       document.getElementById('setGeminiKey').value = state.settings.geminiApiKey || '';
       document.getElementById('setFirebaseUrl').value = state.settings.firebaseUrl || '';
+      document.getElementById('inlineKeyBox').style.display = state.settings.geminiApiKey ? 'none' : 'block';
+    }
+
+    function saveQuickKey() {
+      const k = document.getElementById('quickGeminiKey').value.trim();
+      if (!k) return showToast('Please paste your Gemini API key');
+      state.settings.geminiApiKey = k;
+      persistState();
+      syncSettingsUI();
+      showToast('API Key saved! Now select your diary photos.');
     }
 
     function setPeriodMode(mode) {
       periodMode = mode;
-      document.querySelectorAll('.pill').forEach(p => p.classList.toggle('active', p.dataset.mode === mode));
+      document.querySelectorAll('.period-bar .pill').forEach(p => p.classList.toggle('active', p.dataset.mode === mode));
       document.getElementById('monthSelect').style.display = mode === 'month' ? 'block' : 'none';
-
-      // Update year dropdown labels for FY
       const ySel = document.getElementById('yearSelect');
       const selectedVal = Number(ySel.value) || new Date().getFullYear();
       const curYear = new Date().getFullYear();
@@ -1241,7 +1144,6 @@
       const pExps = filterByRange(state.expenses, bounds.start, bounds.end);
       const m = computeMetrics(pSales, pExps);
 
-      // Hero card
       const hero = document.getElementById('heroCard');
       const isProfit = m.netProfit >= 0;
       hero.className = `hero-card ${isProfit ? 'profit' : 'loss'}`;
@@ -1251,7 +1153,6 @@
       document.getElementById('heroGrossProfit').textContent = fmtMoney(m.grossProfit);
       document.getElementById('heroQty').textContent = m.totalQty;
 
-      // Trend vs previous month (when in month mode)
       const trendEl = document.getElementById('heroTrend');
       if (periodMode === 'month') {
         const prevDate = new Date(bounds.year, bounds.month - 1, 1);
@@ -1262,14 +1163,9 @@
         if (prevM.totalSales > 0 || prevM.totalExpenses > 0) {
           const diff = m.netProfit - prevM.netProfit;
           trendEl.innerHTML = `vs ${SHORT_MONTHS[pm]}: <strong>${diff >= 0 ? '▲' : '▼'} ${fmtMoney(Math.abs(diff))}</strong>`;
-        } else {
-          trendEl.textContent = '';
-        }
-      } else {
-        trendEl.textContent = '';
-      }
+        } else { trendEl.textContent = ''; }
+      } else { trendEl.textContent = ''; }
 
-      // KPIs
       document.getElementById('kpiSales').textContent = fmtMoney(m.totalSales);
       document.getElementById('kpiSalesCount').textContent = `${pSales.length} entries`;
       document.getElementById('kpiPurchase').textContent = fmtMoney(m.totalPurchase);
@@ -1322,23 +1218,19 @@
       const bounds = getSelectedPeriodBounds();
       const y = bounds.year;
       const isFY = periodMode === 'fy';
-
       document.getElementById('barChartYearBadge').textContent = isFY ? `FY ${y}-${String(y + 1).slice(-2)}` : `${y}`;
       document.getElementById('barChartTitle').textContent = isFY ? 'Financial Year P&L' : '12-Month P&L Overview';
 
-      const labels = [];
-      const revData = [];
-      const costData = [];
-      const profitData = [];
-
+      const labels = [], revData = [], costData = [], profitData = [];
       for (let i = 0; i < 12; i++) {
         const monthIdx = isFY ? (3 + i) % 12 : i;
         const yr = isFY && monthIdx < 3 ? y + 1 : y;
         labels.push(SHORT_MONTHS[monthIdx]);
         const prefix = `${yr}-${String(monthIdx + 1).padStart(2, '0')}`;
-        const ms = state.sales.filter(s => s.date.startsWith(prefix));
-        const me = state.expenses.filter(e => e.date.startsWith(prefix));
-        const met = computeMetrics(ms, me);
+        const met = computeMetrics(
+          state.sales.filter(s => s.date.startsWith(prefix)),
+          state.expenses.filter(e => e.date.startsWith(prefix))
+        );
         revData.push(met.totalSales);
         costData.push(met.totalCost + met.totalExpenses);
         profitData.push(met.netProfit);
@@ -1352,30 +1244,16 @@
           datasets: [
             { label: 'Sales', data: revData, backgroundColor: 'rgba(37, 99, 235, 0.78)', borderRadius: 4 },
             { label: 'Total Cost', data: costData, backgroundColor: 'rgba(245, 158, 11, 0.78)', borderRadius: 4 },
-            {
-              label: 'Net P&L',
-              data: profitData,
-              type: 'line',
-              borderColor: '#059669',
-              backgroundColor: 'rgba(5, 150, 105, 0.12)',
-              tension: 0.3,
-              fill: true,
-              pointRadius: 3
-            }
+            { label: 'Net P&L', data: profitData, type: 'line', borderColor: '#059669', backgroundColor: 'rgba(5, 150, 105, 0.12)', tension: 0.3, fill: true, pointRadius: 3 }
           ]
         },
         options: {
-          responsive: true,
-          maintainAspectRatio: false,
+          responsive: true, maintainAspectRatio: false,
           plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } },
-          scales: {
-            y: { ticks: { font: { size: 10 } }, grid: { color: '#f1f5f9' } },
-            x: { ticks: { font: { size: 10 } }, grid: { display: false } }
-          }
+          scales: { y: { ticks: { font: { size: 10 } }, grid: { color: '#f1f5f9' } }, x: { ticks: { font: { size: 10 } }, grid: { display: false } } }
         }
       });
 
-      // Doughnut Breakdown
       const mode = document.getElementById('donutMode').value;
       const pSales = filterByRange(state.sales, bounds.start, bounds.end);
       const pExps = filterByRange(state.expenses, bounds.start, bounds.end);
@@ -1397,16 +1275,10 @@
         type: 'doughnut',
         data: {
           labels: dLabels.length ? dLabels : ['No Data'],
-          datasets: [{
-            data: dVals.length ? dVals : [1],
-            backgroundColor: dLabels.length ? palette : ['#e2e8f0'],
-            borderWidth: 0
-          }]
+          datasets: [{ data: dVals.length ? dVals : [1], backgroundColor: dLabels.length ? palette : ['#e2e8f0'], borderWidth: 0 }]
         },
         options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          cutout: '64%',
+          responsive: true, maintainAspectRatio: false, cutout: '64%',
           plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } }
         }
       });
@@ -1430,7 +1302,7 @@
       document.getElementById('salesListSummary').textContent = `${list.length} entries in ${bounds.label}`;
       const container = document.getElementById('salesList');
       if (!list.length) {
-        container.innerHTML = `<div class="empty-state card"><div style="font-size:32px;">📊</div><h3>No sales entries found</h3><p>Tap + to record a sale or import an Excel/PDF sheet.</p><button class="btn btn-primary btn-sm" onclick="openModal('sale')">+ Add First Sale</button></div>`;
+        container.innerHTML = `<div class="empty-state card"><div style="font-size:32px;">📊</div><h3>No sales entries in ${bounds.label}</h3><p>Scan diary photos or tap + to add sales.</p><div style="display:flex;gap:8px;justify-content:center;"><button class="btn btn-purple btn-sm" onclick="openDiaryScanner()">📷 Scan Diary</button><button class="btn btn-primary btn-sm" onclick="openModal('sale')">+ Add Sale</button></div></div>`;
         return;
       }
 
@@ -1583,8 +1455,7 @@
     function renderExpensesList() {
       const bounds = getSelectedPeriodBounds();
       const list = filterByRange(state.expenses, bounds.start, bounds.end).sort((a, b) => b.date.localeCompare(a.date));
-      const total = list.reduce((a, e) => a + (Number(e.amount) || 0), 0);
-      document.getElementById('expViewTotal').textContent = fmtMoney(total);
+      document.getElementById('expViewTotal').textContent = fmtMoney(list.reduce((a, e) => a + (Number(e.amount) || 0), 0));
 
       const container = document.getElementById('expensesList');
       if (!list.length) {
@@ -1664,32 +1535,273 @@
       const y = Number(document.getElementById('yearSelect').value);
       const targetPrefix = `${y}-${String(m + 1).padStart(2, '0')}`;
       const templates = {};
-      state.expenses.filter(e => e.recurring).forEach(e => {
-        templates[`${e.title}|${e.category}`] = e;
-      });
+      state.expenses.filter(e => e.recurring).forEach(e => { templates[`${e.title}|${e.category}`] = e; });
       const keys = Object.keys(templates);
       if (!keys.length) return showToast('No recurring expenses saved yet');
-
       let added = 0;
       keys.forEach(k => {
         const tpl = templates[k];
         const exists = state.expenses.some(e => e.date.startsWith(targetPrefix) && e.title === tpl.title && e.category === tpl.category);
         if (!exists) {
           state.expenses.push({
-            id: uid(),
-            date: `${targetPrefix}-01`,
-            title: tpl.title,
-            category: tpl.category,
-            amount: tpl.amount,
-            recurring: true,
-            notes: 'Auto-applied recurring bill'
+            id: uid(), date: `${targetPrefix}-01`, title: tpl.title, category: tpl.category,
+            amount: tpl.amount, recurring: true, notes: 'Auto-applied recurring bill'
           });
           added++;
         }
       });
       persistState();
       renderAll();
-      showToast(added ? `Added ${added} recurring bill(s)` : 'Recurring bills already applied for this month');
+      showToast(added ? `Added ${added} recurring bill(s)` : 'Recurring bills already applied');
+    }
+
+    // ==================== DIARY PHOTO SCANNER (MULTI-PAGE GEMINI VISION) ====================
+    function openDiaryScanner() {
+      switchView('import');
+      switchImportTab('diary');
+    }
+
+    function openFileImporter() {
+      switchView('import');
+      switchImportTab('file');
+    }
+
+    function switchImportTab(tab) {
+      document.getElementById('tabBtnDiary').classList.toggle('active', tab === 'diary');
+      document.getElementById('tabBtnFile').classList.toggle('active', tab === 'file');
+      document.getElementById('importPanelDiary').style.display = tab === 'diary' ? 'block' : 'none';
+      document.getElementById('importPanelFile').style.display = tab === 'file' ? 'block' : 'none';
+    }
+
+    function compressImageFile(file, maxDim = 1600, quality = 0.85) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            resolve({ dataUrl, base64: dataUrl.split(',')[1] });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleDiaryPhotos(e) {
+      const files = Array.from(e.target.files || []);
+      e.target.value = '';
+      if (!files.length) return;
+      showToast(`Loading ${files.length} photo(s)...`);
+      for (const f of files) {
+        try {
+          const compressed = await compressImageFile(f);
+          diaryQueue.push({
+            id: uid(),
+            name: f.name,
+            dataUrl: compressed.dataUrl,
+            base64: compressed.base64,
+            status: 'Ready'
+          });
+        } catch (err) { console.error('Image load fail', err); }
+      }
+      renderDiaryQueue();
+    }
+
+    function renderDiaryQueue() {
+      const wrap = document.getElementById('diaryQueueWrap');
+      wrap.style.display = diaryQueue.length ? 'block' : 'none';
+      document.getElementById('diaryQueueCount').textContent = `${diaryQueue.length} diary page(s) queued`;
+      document.getElementById('diaryThumbStrip').innerHTML = diaryQueue.map((p, idx) => `
+        <div class="thumb-card" onclick="openPhotoZoom('${p.id}')">
+          <img src="${p.dataUrl}" alt="Page ${idx + 1}" />
+          <button class="thumb-del" onclick="event.stopPropagation(); removeDiaryPhoto('${p.id}')">✕</button>
+          <div class="thumb-badge">P${idx + 1} · ${escapeHTML(p.status)}</div>
+        </div>
+      `).join('');
+    }
+
+    function openPhotoZoom(id) {
+      const p = diaryQueue.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('photoModalImg').src = p.dataUrl;
+      document.getElementById('photoModal').classList.add('open');
+    }
+
+    function removeDiaryPhoto(id) {
+      diaryQueue = diaryQueue.filter(x => x.id !== id);
+      renderDiaryQueue();
+    }
+
+    function clearDiaryQueue() {
+      diaryQueue = [];
+      renderDiaryQueue();
+    }
+
+    async function callGeminiVision(apiKey, base64Jpeg, promptText) {
+      const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+      let lastErr = '';
+      for (const model of models) {
+        try {
+          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{
+                parts: [
+                  { text: promptText },
+                  { inline_data: { mime_type: 'image/jpeg', data: base64Jpeg } }
+                ]
+              }],
+              generationConfig: { temperature: 0.1 }
+            })
+          });
+          const data = await resp.json();
+          if (data.error) { lastErr = data.error.message || 'API error'; continue; }
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          if (text) return text;
+        } catch (err) {
+          lastErr = err.message;
+        }
+      }
+      throw new Error(lastErr || 'Gemini Vision request failed');
+    }
+
+    async function scanAllDiaryPhotos() {
+      const apiKey = (state.settings.geminiApiKey || '').trim();
+      if (!apiKey) {
+        document.getElementById('inlineKeyBox').style.display = 'block';
+        return showToast('Paste your free Gemini API Key first');
+      }
+      if (!diaryQueue.length) return showToast('Select at least 1 diary photo');
+
+      const btn = document.getElementById('startDiaryScanBtn');
+      const progWrap = document.getElementById('scanProgressWrap');
+      const progText = document.getElementById('scanProgressText');
+      const progPct = document.getElementById('scanProgressPct');
+      const progFill = document.getElementById('scanProgressFill');
+
+      btn.disabled = true;
+      progWrap.classList.add('show');
+
+      const langMode = document.getElementById('diaryLangMode').value;
+      let lastDetectedDate = document.getElementById('diaryFallbackDate').value || todayISO();
+
+      const langRule = langMode === 'english'
+        ? 'Write item names in clean English / Hinglish (e.g. "Kurti", "Suit Salwar", "Saree", "Mangalsutra", "Full Pant", "Blouse Piece", "Readymade Blouse", "Shirt Piece", "Pant Piece", "Earrings", "Jacket", "Bra").'
+        : langMode === 'both'
+          ? 'Write item names as "English (Hindi)" e.g. "Kurti (कुर्ती)", "Saree (साडी)".'
+          : 'Keep item names in original Hindi / Marathi Devanagari script as written.';
+
+      importSourceMode = 'diary';
+      importParsedRecords = [];
+      diaryWrittenTotals = [];
+
+      for (let i = 0; i < diaryQueue.length; i++) {
+        const page = diaryQueue[i];
+        page.status = 'Scanning...';
+        renderDiaryQueue();
+        progText.textContent = `Reading Page ${i + 1} of ${diaryQueue.length}...`;
+        const pct = Math.round((i / diaryQueue.length) * 100);
+        progPct.textContent = `${pct}%`;
+        progFill.style.width = `${pct}%`;
+
+        const prompt = `You are an expert Indian retail shop ledger digitizer reading a handwritten diary page (Hindi/Marathi/English).
+CRITICAL RULES:
+1. COLUMNS: Left side = Item Name (sometimes with a leading count like "2 पेड", "2 रबर", "2 पेन्ट"). Middle numeric column = Cost Price (CP) in INR. Right numeric column = Selling Price (SP) in INR.
+2. HANDWRITTEN DATES ONLY: Use handwritten date headers like "3-9-26" -> "2026-09-03" or "4-9-26" -> "2026-09-04" (DD-MM-YY Indian format). COMPLETELY IGNORE printed diary dates like "16 Friday OCTOBER", "17 Saturday", "2020". If items at the top of the page continue before a new handwritten date appears, assign them "${lastDetectedDate}". If a new handwritten date appears halfway down the page, switch to that new date for all rows below it!
+3. BRACKETED / GROUPED SALES (> or }): Often 2 to 7 consecutive items have individual Cost Prices on the left, joined by a bracket ">" pointing to ONE combined Selling Price on the right (e.g. Saree CP 80 + Saree CP 160 -> SP 500). Combine each bracketed group into ONE JSON item where:
+   - item = combined names (e.g. "Saree + Saree" or "Shirt Piece (x2) + Saree + Pant + Earrings + Blouse + Jacket")
+   - qty = 1
+   - costPrice = EXACT SUM of all CPs in that bracket (e.g. 80 + 160 = 240)
+   - sellingPrice = that combined SP (e.g. 500)
+   - notes = "Grouped CP: 80+160"
+4. CROSSED-OUT LINES: COMPLETELY SKIP any line that has a strike-through / cancel line drawn across it.
+5. DAY TOTAL / SUM ROWS: Sometimes there is a horizontal line with day totals written underneath (e.g. "2497   4856"). DO NOT include total rows in "items"! Instead put them in "writtenTotals": [{"date":"YYYY-MM-DD","cp":2497,"sp":4856}].
+6. ITEM NAMING: ${langRule}
+7. CATEGORIES: Pick best fit from: "Sarees", "Apparel", "Kids Wear", "Imitation Jewelry", "Blouse & Dress Material", "Undergarments", "General".
+8. QUANTITY RULE: For single rows like "2 Pant | 200 | 350", 200 is usually total CP for both and 350 is total SP for both — keep qty=1 and put "(2 pcs)" in item name so total CP and SP are NEVER accidentally doubled!
+
+Return STRICTLY valid JSON ONLY (no markdown fences, no commentary):
+{
+  "lastDateOnPage": "YYYY-MM-DD",
+  "writtenTotals": [{"date": "YYYY-MM-DD", "cp": 0, "sp": 0}],
+  "items": [
+    {"date": "YYYY-MM-DD", "item": "Kurti", "category": "Apparel", "qty": 1, "costPrice": 250, "sellingPrice": 500, "notes": ""}
+  ]
+}`;
+
+        try {
+          const rawText = await callGeminiVision(apiKey, page.base64, prompt);
+          const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+          if (!jsonMatch) throw new Error('Invalid JSON response');
+          const parsed = JSON.parse(jsonMatch[0]);
+
+          if (parsed.lastDateOnPage && /^\d{4}-\d{2}-\d{2}$/.test(parsed.lastDateOnPage)) {
+            lastDetectedDate = parsed.lastDateOnPage;
+          }
+          if (Array.isArray(parsed.writtenTotals)) {
+            parsed.writtenTotals.forEach(wt => {
+              if (Number(wt.cp) > 0 || Number(wt.sp) > 0) {
+                diaryWrittenTotals.push({ page: i + 1, date: wt.date || lastDetectedDate, cp: Number(wt.cp) || 0, sp: Number(wt.sp) || 0 });
+              }
+            });
+          }
+          const items = Array.isArray(parsed.items) ? parsed.items : [];
+          items.forEach(it => {
+            const cp = parseNum(it.costPrice);
+            const sp = parseNum(it.sellingPrice);
+            if (cp <= 0 && sp <= 0) return;
+            const d = normalizeDate(it.date || lastDetectedDate);
+            lastDetectedDate = d;
+            importParsedRecords.push({
+              _checked: true,
+              _type: 'sales',
+              _page: i + 1,
+              date: d,
+              item: String(it.item || 'Diary Item').trim(),
+              category: String(it.category || 'General').trim(),
+              qty: 1,
+              purchaseCost: cp,
+              costPrice: cp,
+              sellingPrice: sp,
+              extraExpense: 0,
+              notes: String(it.notes || `Diary P${i + 1}`).trim()
+            });
+          });
+          page.status = `${items.length} rows`;
+        } catch (err) {
+          console.error(`Page ${i + 1} scan error`, err);
+          page.status = 'Error';
+          showToast(`Page ${i + 1} failed: ${err.message}`);
+        }
+        renderDiaryQueue();
+      }
+
+      progPct.textContent = '100%';
+      progFill.style.width = '100%';
+      progText.textContent = `Done! Extracted ${importParsedRecords.length} entries from ${diaryQueue.length} page(s).`;
+      btn.disabled = false;
+
+      if (importParsedRecords.length) {
+        document.getElementById('importFileName').textContent = `Diary Scan — ${diaryQueue.length} Page(s) (Tap cells to edit)`;
+        document.getElementById('sheetSelector').style.display = 'none';
+        document.getElementById('columnMapperWrap').style.display = 'none';
+        document.getElementById('importPreviewCard').style.display = 'block';
+        renderImportTable();
+        document.getElementById('importPreviewCard').scrollIntoView({ behavior: 'smooth' });
+      }
     }
 
     // ==================== EXCEL / CSV / PDF IMPORT ====================
@@ -1697,8 +1809,7 @@
     dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
     dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
     dz.addEventListener('drop', e => {
-      e.preventDefault();
-      dz.classList.remove('dragover');
+      e.preventDefault(); dz.classList.remove('dragover');
       if (e.dataTransfer.files.length) processUploadedFile(e.dataTransfer.files[0]);
     });
 
@@ -1711,10 +1822,11 @@
     async function processUploadedFile(file) {
       const ext = file.name.split('.').pop().toLowerCase();
       document.getElementById('importFileName').textContent = file.name;
+      diaryWrittenTotals = [];
 
       if (ext === 'xlsx' || ext === 'xls' || ext === 'csv') {
-        importIsPdf = false;
-        if (typeof XLSX === 'undefined') return showToast('Excel library offline — check internet once');
+        importSourceMode = 'excel';
+        if (typeof XLSX === 'undefined') return showToast('Excel library offline');
         const data = await file.arrayBuffer();
         importWorkbook = XLSX.read(data, { type: 'array', cellDates: true });
         const sheetSel = document.getElementById('sheetSelector');
@@ -1722,7 +1834,7 @@
         sheetSel.style.display = importWorkbook.SheetNames.length > 1 ? 'block' : 'none';
         loadSelectedSheet();
       } else if (ext === 'pdf') {
-        importIsPdf = true;
+        importSourceMode = 'pdf';
         document.getElementById('sheetSelector').style.display = 'none';
         document.getElementById('columnMapperWrap').style.display = 'none';
         await parsePdfFile(file);
@@ -1733,8 +1845,7 @@
 
     function loadSelectedSheet() {
       const sheetName = document.getElementById('sheetSelector').value;
-      const sheet = importWorkbook.Sheets[sheetName];
-      const rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
+      const rows = XLSX.utils.sheet_to_json(importWorkbook.Sheets[sheetName], { defval: '' });
       if (!rows.length) return showToast('Selected sheet is empty');
       importRawRows = rows;
       importHeaders = Object.keys(rows[0]);
@@ -1758,32 +1869,22 @@
       const fields = target === 'sales' ? [
         { id: 'map_date', label: 'Date', guess: ['date', 'day', 'billdate'] },
         { id: 'map_item', label: 'Item / Product', guess: ['item', 'product', 'name', 'desc', 'particular'] },
-        { id: 'map_category', label: 'Category', guess: ['category', 'cat', 'type', 'group', 'dept'] },
+        { id: 'map_category', label: 'Category', guess: ['category', 'cat', 'type', 'group'] },
         { id: 'map_qty', label: 'Quantity', guess: ['qty', 'quantity', 'pcs', 'units'] },
         { id: 'map_purchase', label: 'Purchase Cost', guess: ['purchase', 'buy', 'supplier'] },
-        { id: 'map_cost', label: 'Cost Price', guess: ['costprice', 'landed', 'cp', 'cost'] },
-        { id: 'map_selling', label: 'Selling Price', guess: ['selling', 'sale', 'sp', 'price', 'amount', 'revenue'] },
-        { id: 'map_extra', label: 'Extra Expense', guess: ['extra', 'expense', 'overhead', 'freight'] }
+        { id: 'map_cost', label: 'Cost Price (CP)', guess: ['costprice', 'landed', 'cp', 'cost'] },
+        { id: 'map_selling', label: 'Selling Price (SP)', guess: ['selling', 'sale', 'sp', 'price', 'amount'] },
+        { id: 'map_extra', label: 'Extra Expense', guess: ['extra', 'expense', 'overhead'] }
       ] : [
         { id: 'map_date', label: 'Date', guess: ['date', 'day'] },
-        { id: 'map_title', label: 'Expense Title', guess: ['title', 'expense', 'desc', 'item', 'particular', 'name'] },
+        { id: 'map_title', label: 'Expense Title', guess: ['title', 'expense', 'desc', 'item', 'name'] },
         { id: 'map_category', label: 'Category', guess: ['category', 'type', 'head'] },
-        { id: 'map_amount', label: 'Amount', guess: ['amount', 'cost', 'total', 'rs', 'inr', 'value'] }
+        { id: 'map_amount', label: 'Amount', guess: ['amount', 'cost', 'total', 'rs', 'value'] }
       ];
 
       const options = `<option value="">-- Ignore --</option>` + importHeaders.map(h => `<option value="${escapeHTML(h)}">${escapeHTML(h)}</option>`).join('');
-      const grid = document.getElementById('mapGrid');
-      grid.innerHTML = fields.map(f => {
-        const guessed = guessCol(importHeaders, f.guess);
-        return `<div class="map-field">
-          <label>${f.label}</label>
-          <select id="${f.id}" class="input" style="padding:7px;font-size:12px;" onchange="rebuildImportPreview()">${options}</select>
-        </div>`;
-      }).join('');
-      fields.forEach(f => {
-        const guessed = guessCol(importHeaders, f.guess);
-        if (guessed) document.getElementById(f.id).value = guessed;
-      });
+      document.getElementById('mapGrid').innerHTML = fields.map(f => `<div class="map-field"><label>${f.label}</label><select id="${f.id}" class="input" style="padding:7px;font-size:12px;" onchange="rebuildImportPreview()">${options}</select></div>`).join('');
+      fields.forEach(f => { const g = guessCol(importHeaders, f.guess); if (g) document.getElementById(f.id).value = g; });
     }
 
     function normalizeDate(val) {
@@ -1792,12 +1893,10 @@
         return `${val.getFullYear()}-${String(val.getMonth() + 1).padStart(2, '0')}-${String(val.getDate()).padStart(2, '0')}`;
       }
       const s = String(val).trim();
-      // YYYY-MM-DD
       if (/^\d{4}-\d{1,2}-\d{1,2}/.test(s)) {
         const [y, m, d] = s.slice(0, 10).split('-');
         return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
       }
-      // DD/MM/YYYY or DD-MM-YYYY
       const dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
       if (dmy) {
         const yr = dmy[3].length === 2 ? '20' + dmy[3] : dmy[3];
@@ -1811,25 +1910,20 @@
     }
 
     function parseNum(v) {
-      if (typeof v === 'number') return v;
+      if (typeof v === 'number') return isNaN(v) ? 0 : v;
       const cleaned = String(v || '').replace(/[₹$€£,\s]/g, '');
       const n = parseFloat(cleaned);
       return isNaN(n) ? 0 : n;
     }
 
     function rebuildImportPreview() {
-      if (importIsPdf) {
-        renderImportTable();
-        return;
-      }
+      if (importSourceMode !== 'excel') { renderImportTable(); return; }
       if (!importRawRows.length) return;
       const target = document.getElementById('importTarget').value;
-      // If mapper doesn't match target, rebuild mapper first
       if ((target === 'sales' && !document.getElementById('map_selling')) ||
           (target === 'expenses' && !document.getElementById('map_amount'))) {
         buildColumnMapper();
       }
-
       if (target === 'sales') {
         const cDate = document.getElementById('map_date').value;
         const cItem = document.getElementById('map_item').value;
@@ -1846,26 +1940,22 @@
           const sellingPrice = cSell ? parseNum(row[cSell]) : 0;
           const extraExpense = cExtra ? parseNum(row[cExtra]) : 0;
           return {
-            _checked: true,
-            _type: 'sales',
+            _checked: true, _type: 'sales',
             date: normalizeDate(cDate ? row[cDate] : ''),
             item: String(cItem ? row[cItem] : `Imported Row ${idx + 1}`).trim() || `Item ${idx + 1}`,
             category: String(cCat ? row[cCat] : 'General').trim() || 'General',
             qty: cQty ? (parseNum(row[cQty]) || 1) : 1,
-            purchaseCost,
-            costPrice,
-            sellingPrice,
-            extraExpense
+            purchaseCost: purchaseCost || costPrice,
+            costPrice, sellingPrice, extraExpense, notes: 'Excel Import'
           };
-        }).filter(r => r.sellingPrice > 0 || r.purchaseCost > 0 || r.costPrice > 0 || r.extraExpense > 0);
+        }).filter(r => r.sellingPrice > 0 || r.costPrice > 0 || r.extraExpense > 0);
       } else {
         const cDate = document.getElementById('map_date').value;
         const cTitle = document.getElementById('map_title').value;
         const cCat = document.getElementById('map_category').value;
         const cAmt = document.getElementById('map_amount').value;
         importParsedRecords = importRawRows.map((row, idx) => ({
-          _checked: true,
-          _type: 'expenses',
+          _checked: true, _type: 'expenses',
           date: normalizeDate(cDate ? row[cDate] : ''),
           title: String(cTitle ? row[cTitle] : `Expense ${idx + 1}`).trim() || `Expense ${idx + 1}`,
           category: String(cCat ? row[cCat] : 'Misc').trim() || 'Misc',
@@ -1878,116 +1968,77 @@
     async function parsePdfFile(file) {
       showToast('Reading PDF...');
       const arrayBuf = await file.arrayBuffer();
-      let fullText = '';
+      const apiKey = (state.settings.geminiApiKey || '').trim();
+      const target = document.getElementById('importTarget').value;
 
+      if (apiKey) {
+        try {
+          showToast('Analyzing PDF with Gemini AI...');
+          const b64 = arrayBufferToBase64(arrayBuf);
+          const prompt = target === 'sales'
+            ? `Extract all shop product sales or invoice line items from this PDF into a JSON array ONLY. Each object: date (YYYY-MM-DD, use "${todayISO()}" if missing), item (string), category (string), qty (number), purchaseCost (number), costPrice (number), sellingPrice (number), extraExpense (number).`
+            : `Extract all shop expenses/bills from this PDF into a JSON array ONLY. Each object: date (YYYY-MM-DD, use "${todayISO()}" if missing), title (string), category (string), amount (number).`;
+
+          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: 'application/pdf', data: b64 } }] }] })
+          });
+          const data = await resp.json();
+          const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          const jsonMatch = txt.match(/\[[\s\S]*\]/);
+          if (jsonMatch) {
+            importParsedRecords = JSON.parse(jsonMatch[0]).map(r => Object.assign({ _checked: true, _type: target, qty: 1, notes: 'PDF AI' }, r));
+            renderImportTable();
+            document.getElementById('importPreviewCard').style.display = 'block';
+            showToast(`AI extracted ${importParsedRecords.length} rows!`);
+            return;
+          }
+        } catch (e) { console.error(e); }
+      }
+
+      // Offline digital PDF fallback
+      let fullText = '';
       if (window.pdfjsLib) {
         try {
           const pdf = await pdfjsLib.getDocument({ data: arrayBuf }).promise;
           for (let p = 1; p <= pdf.numPages; p++) {
             const page = await pdf.getPage(p);
             const content = await page.getTextContent();
-            // Group text items by Y coordinate to preserve rows
             const rowsMap = {};
             content.items.forEach(item => {
               const y = Math.round(item.transform[5] / 4) * 4;
               if (!rowsMap[y]) rowsMap[y] = [];
               rowsMap[y].push({ x: item.transform[4], str: item.str });
             });
-            const sortedYs = Object.keys(rowsMap).map(Number).sort((a, b) => b - a);
-            sortedYs.forEach(y => {
+            Object.keys(rowsMap).map(Number).sort((a, b) => b - a).forEach(y => {
               const line = rowsMap[y].sort((a, b) => a.x - b.x).map(i => i.str).join('  ').trim();
               if (line) fullText += line + '\n';
             });
           }
-        } catch (err) {
-          console.error('PDF.js error', err);
-        }
+        } catch (err) { console.error(err); }
       }
 
-      // If Gemini API Key is set, use AI for ultra-accurate extraction
-      const apiKey = (state.settings.geminiApiKey || '').trim();
-      if (apiKey) {
-        try {
-          showToast('Analyzing PDF with Gemini AI...');
-          const target = document.getElementById('importTarget').value;
-          const b64 = arrayBufferToBase64(arrayBuf);
-          const prompt = target === 'sales'
-            ? `Extract all shop product sales or invoice line items from this PDF into a JSON array ONLY (no markdown). Each object must have: date (YYYY-MM-DD, use "${todayISO()}" if missing), item (string), category (string), qty (number), purchaseCost (number), costPrice (number), sellingPrice (number), extraExpense (number).`
-            : `Extract all shop expenses/bills from this PDF into a JSON array ONLY (no markdown). Each object must have: date (YYYY-MM-DD, use "${todayISO()}" if missing), title (string), category (string), amount (number).`;
-
-          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{
-                parts: [
-                  { text: prompt },
-                  { inline_data: { mime_type: 'application/pdf', data: b64 } }
-                ]
-              }]
-            })
-          });
-          const data = await resp.json();
-          const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          const jsonMatch = txt.match(/\[[\s\S]*\]/);
-          if (jsonMatch) {
-            const arr = JSON.parse(jsonMatch[0]);
-            importParsedRecords = arr.map(r => Object.assign({ _checked: true, _type: target }, r));
-            renderImportTable();
-            document.getElementById('importPreviewCard').style.display = 'block';
-            showToast(`AI extracted ${importParsedRecords.length} rows!`);
-            return;
-          }
-        } catch (e) {
-          console.error('Gemini PDF fallback', e);
-          showToast('AI scan failed — falling back to offline parser');
-        }
-      }
-
-      // Offline Smart Text Parser for Digital PDFs
-      const target = document.getElementById('importTarget').value;
-      const lines = fullText.split('\n').map(l => l.trim()).filter(Boolean);
       importParsedRecords = [];
-
-      lines.forEach(line => {
-        // Ignore header-like lines
-        if (/^(date|item|product|sr\.?|s\.no|description|particular|total|grand total)/i.test(line) && !/\d{2,}/.test(line)) return;
+      fullText.split('\n').map(l => l.trim()).filter(Boolean).forEach(line => {
+        if (/^(date|item|product|sr\.?|s\.no|description|total|grand total)/i.test(line) && !/\d{2,}/.test(line)) return;
         const dateMatch = line.match(/(\d{4}-\d{2}-\d{2}|\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4})/);
-        const lineWithoutDate = dateMatch ? line.replace(dateMatch[0], ' ') : line;
-        const nums = (lineWithoutDate.match(/\d[\d,]*(?:\.\d{1,2})?/g) || []).map(parseNum).filter(n => n > 0);
+        const noDate = dateMatch ? line.replace(dateMatch[0], ' ') : line;
+        const nums = (noDate.match(/\d[\d,]*(?:\.\d{1,2})?/g) || []).map(parseNum).filter(n => n > 0);
         if (!nums.length) return;
-        const label = lineWithoutDate.replace(/[₹$€£]?\d[\d,]*(?:\.\d{1,2})?/g, '').replace(/\s+/g, ' ').trim();
+        const label = noDate.replace(/[₹$€£]?\d[\d,]*(?:\.\d{1,2})?/g, '').replace(/\s+/g, ' ').trim();
         if (!label || label.length < 2) return;
         const date = dateMatch ? normalizeDate(dateMatch[0]) : todayISO();
-
         if (target === 'sales') {
-          let qty = 1, purchaseCost = 0, costPrice = 0, sellingPrice = 0, extraExpense = 0;
-          if (nums.length >= 4) {
-            qty = nums[0] <= 500 ? nums[0] : 1;
-            purchaseCost = nums[1];
-            costPrice = nums[2];
-            sellingPrice = nums[3];
-            extraExpense = nums[4] || 0;
-          } else if (nums.length === 3) {
-            purchaseCost = nums[0];
-            costPrice = nums[1];
-            sellingPrice = nums[2];
-          } else if (nums.length === 2) {
-            purchaseCost = nums[0];
-            costPrice = nums[0];
-            sellingPrice = nums[1];
-          } else {
-            sellingPrice = nums[0];
-          }
-          importParsedRecords.push({ _checked: true, _type: 'sales', date, item: label, category: 'PDF Import', qty, purchaseCost, costPrice, sellingPrice, extraExpense });
+          let costPrice = nums.length >= 2 ? nums[0] : 0;
+          let sellingPrice = nums.length >= 2 ? nums[nums.length - 1] : nums[0];
+          importParsedRecords.push({ _checked: true, _type: 'sales', date, item: label, category: 'PDF Import', qty: 1, purchaseCost: costPrice, costPrice, sellingPrice, extraExpense: 0, notes: 'PDF' });
         } else {
           importParsedRecords.push({ _checked: true, _type: 'expenses', date, title: label, category: 'Misc', amount: nums[nums.length - 1] });
         }
       });
-
       renderImportTable();
       document.getElementById('importPreviewCard').style.display = 'block';
-      showToast(importParsedRecords.length ? `Extracted ${importParsedRecords.length} rows from PDF` : 'No tabular rows detected (is it a scanned image PDF? Add Gemini API key in Settings)');
+      showToast(importParsedRecords.length ? `Extracted ${importParsedRecords.length} rows` : 'No rows found — add Gemini API key for scanned PDFs');
     }
 
     function arrayBufferToBase64(buffer) {
@@ -1997,38 +2048,117 @@
       return btoa(binary);
     }
 
+    // ==================== EDITABLE IMPORT PREVIEW & VERIFICATION ====================
+    function updateImportTotalsUI() {
+      const sel = importParsedRecords.filter(r => r._checked);
+      const isSales = (importParsedRecords[0]?._type || 'sales') === 'sales';
+      document.getElementById('importTotalsBar').style.display = isSales ? 'grid' : 'none';
+      document.getElementById('importRowCount').textContent = `${sel.length} of ${importParsedRecords.length} rows selected`;
+
+      if (isSales) {
+        let sumCP = 0, sumSP = 0, sumExtra = 0;
+        sel.forEach(r => {
+          const q = Number(r.qty) || 1;
+          sumCP += (Number(r.costPrice) || 0) * q;
+          sumSP += (Number(r.sellingPrice) || 0) * q;
+          sumExtra += Number(r.extraExpense) || 0;
+        });
+        const prof = sumSP - sumCP - sumExtra;
+        document.getElementById('impSumCP').textContent = fmtMoney(sumCP);
+        document.getElementById('impSumSP').textContent = fmtMoney(sumSP);
+        const pEl = document.getElementById('impSumProfit');
+        pEl.textContent = fmtMoney(prof);
+        pEl.className = prof >= 0 ? 'text-green' : 'text-red';
+
+        // Diary handwritten totals checksum verification
+        const vBox = document.getElementById('diaryVerifyBox');
+        if (diaryWrittenTotals.length) {
+          const checks = diaryWrittenTotals.map(wt => {
+            const dayRows = sel.filter(r => r.date === wt.date);
+            const calcCP = dayRows.reduce((a, r) => a + (Number(r.costPrice) || 0) * (Number(r.qty) || 1), 0);
+            const calcSP = dayRows.reduce((a, r) => a + (Number(r.sellingPrice) || 0) * (Number(r.qty) || 1), 0);
+            const cpDiff = calcCP - wt.cp;
+            const spDiff = calcSP - wt.sp;
+            const ok = Math.abs(cpDiff) < 1 && Math.abs(spDiff) < 1;
+            return `<div class="verify-box ${ok ? 'verify-ok' : 'verify-warn'}">
+              <strong>${ok ? '✓ Diary Total Matched' : '⚠ Check Numbers'} (${wt.date}, Page ${wt.page}):</strong><br/>
+              CP: Scanned <strong>${fmtMoney(calcCP)}</strong> vs Diary <strong>${fmtMoney(wt.cp)}</strong> ${cpDiff !== 0 ? `(diff ${cpDiff > 0 ? '+' : ''}${cpDiff})` : '✓'} &nbsp;|&nbsp;
+              SP: Scanned <strong>${fmtMoney(calcSP)}</strong> vs Diary <strong>${fmtMoney(wt.sp)}</strong> ${spDiff !== 0 ? `(diff ${spDiff > 0 ? '+' : ''}${spDiff})` : '✓'}
+            </div>`;
+          }).join('');
+          vBox.innerHTML = checks;
+          vBox.style.display = 'block';
+        } else {
+          vBox.style.display = 'none';
+        }
+      } else {
+        document.getElementById('diaryVerifyBox').style.display = 'none';
+      }
+    }
+
+    function updateImportCell(idx, field, value) {
+      const rec = importParsedRecords[idx];
+      if (!rec) return;
+      if (['qty', 'costPrice', 'sellingPrice', 'purchaseCost', 'extraExpense', 'amount'].includes(field)) {
+        rec[field] = parseNum(value);
+        if (field === 'costPrice' && importSourceMode === 'diary') rec.purchaseCost = rec.costPrice;
+      } else {
+        rec[field] = value;
+      }
+      // Update row P&L cell in place without losing input focus
+      const pnlCell = document.getElementById(`imp_pnl_${idx}`);
+      if (pnlCell && rec._type === 'sales') {
+        const gp = ((rec.sellingPrice - rec.costPrice) * (rec.qty || 1)) - (rec.extraExpense || 0);
+        pnlCell.textContent = fmtMoney(gp);
+        pnlCell.className = gp >= 0 ? 'text-green' : 'text-red';
+      }
+      updateImportTotalsUI();
+    }
+
+    function addBlankImportRow() {
+      const isSales = (importParsedRecords[0]?._type || 'sales') === 'sales';
+      const lastDate = importParsedRecords.length ? importParsedRecords[importParsedRecords.length - 1].date : todayISO();
+      if (isSales) {
+        importParsedRecords.push({
+          _checked: true, _type: 'sales', date: lastDate, item: '', category: 'General',
+          qty: 1, purchaseCost: 0, costPrice: 0, sellingPrice: 0, extraExpense: 0, notes: 'Manual add'
+        });
+      } else {
+        importParsedRecords.push({ _checked: true, _type: 'expenses', date: lastDate, title: '', category: 'Misc', amount: 0 });
+      }
+      renderImportTable();
+    }
+
     function renderImportTable() {
       const target = importParsedRecords[0]?._type || document.getElementById('importTarget').value;
-      document.getElementById('importRowCount').textContent = `${importParsedRecords.length} valid rows ready to import`;
       const thead = document.getElementById('importPreviewHead');
       const tbody = document.getElementById('importPreviewBody');
 
       if (target === 'sales') {
-        thead.innerHTML = `<tr><th>✓</th><th>Date</th><th>Item</th><th>Qty</th><th>Purchase</th><th>Cost Price</th><th>Selling</th><th>Extra Exp</th><th>P&amp;L</th></tr>`;
+        thead.innerHTML = `<tr><th>✓</th><th>Date</th><th>Item Name</th><th>Category</th><th>CP (₹)</th><th>SP (₹)</th><th>P&amp;L</th></tr>`;
         tbody.innerHTML = importParsedRecords.map((r, i) => {
-          const gp = ((r.sellingPrice - r.costPrice) * r.qty) - (r.extraExpense || 0);
+          const gp = ((r.sellingPrice - r.costPrice) * (r.qty || 1)) - (r.extraExpense || 0);
           return `<tr>
-            <td><input type="checkbox" ${r._checked ? 'checked' : ''} onchange="importParsedRecords[${i}]._checked=this.checked" /></td>
-            <td>${r.date}</td>
-            <td>${escapeHTML(r.item)}</td>
-            <td>${r.qty}</td>
-            <td>${fmtMoney(r.purchaseCost)}</td>
-            <td>${fmtMoney(r.costPrice)}</td>
-            <td>${fmtMoney(r.sellingPrice)}</td>
-            <td>${fmtMoney(r.extraExpense || 0)}</td>
-            <td class="${gp >= 0 ? 'text-green' : 'text-red'}" style="font-weight:700;">${fmtMoney(gp)}</td>
+            <td><input type="checkbox" ${r._checked ? 'checked' : ''} onchange="importParsedRecords[${i}]._checked=this.checked; updateImportTotalsUI();" /></td>
+            <td><input type="date" class="cell-in cell-date" value="${escapeHTML(r.date)}" onchange="updateImportCell(${i},'date',this.value)" /></td>
+            <td><input type="text" class="cell-in cell-item" value="${escapeHTML(r.item)}" oninput="updateImportCell(${i},'item',this.value)" title="${escapeHTML(r.notes || '')}" /></td>
+            <td><input type="text" class="cell-in cell-cat" value="${escapeHTML(r.category)}" oninput="updateImportCell(${i},'category',this.value)" /></td>
+            <td><input type="number" class="cell-in cell-num" value="${r.costPrice}" oninput="updateImportCell(${i},'costPrice',this.value)" /></td>
+            <td><input type="number" class="cell-in cell-num" value="${r.sellingPrice}" oninput="updateImportCell(${i},'sellingPrice',this.value)" /></td>
+            <td id="imp_pnl_${i}" class="${gp >= 0 ? 'text-green' : 'text-red'}" style="font-weight:700;">${fmtMoney(gp)}</td>
           </tr>`;
         }).join('');
       } else {
         thead.innerHTML = `<tr><th>✓</th><th>Date</th><th>Title</th><th>Category</th><th>Amount</th></tr>`;
         tbody.innerHTML = importParsedRecords.map((r, i) => `<tr>
-          <td><input type="checkbox" ${r._checked ? 'checked' : ''} onchange="importParsedRecords[${i}]._checked=this.checked" /></td>
-          <td>${r.date}</td>
-          <td>${escapeHTML(r.title)}</td>
-          <td>${escapeHTML(r.category)}</td>
-          <td class="text-red" style="font-weight:700;">${fmtMoney(r.amount)}</td>
+          <td><input type="checkbox" ${r._checked ? 'checked' : ''} onchange="importParsedRecords[${i}]._checked=this.checked; updateImportTotalsUI();" /></td>
+          <td><input type="date" class="cell-in cell-date" value="${escapeHTML(r.date)}" onchange="updateImportCell(${i},'date',this.value)" /></td>
+          <td><input type="text" class="cell-in cell-item" value="${escapeHTML(r.title)}" oninput="updateImportCell(${i},'title',this.value)" /></td>
+          <td><input type="text" class="cell-in cell-cat" value="${escapeHTML(r.category)}" oninput="updateImportCell(${i},'category',this.value)" /></td>
+          <td><input type="number" class="cell-in cell-num" value="${r.amount}" oninput="updateImportCell(${i},'amount',this.value)" /></td>
         </tr>`).join('');
       }
+      updateImportTotalsUI();
     }
 
     function commitImport() {
@@ -2036,57 +2166,63 @@
       if (!selected.length) return showToast('Select at least one row');
 
       let salesAdded = 0, expAdded = 0;
+      let latestDate = '';
       selected.forEach(r => {
+        if (r.date && r.date > latestDate) latestDate = r.date;
         if (r._type === 'sales') {
           state.sales.push({
             id: uid(),
-            date: r.date,
-            item: r.item,
+            date: r.date || todayISO(),
+            item: r.item || 'Shop Item',
             category: r.category || 'General',
             qty: Number(r.qty) || 1,
-            purchaseCost: Number(r.purchaseCost) || 0,
-            costPrice: Number(r.costPrice) || Number(r.purchaseCost) || 0,
+            purchaseCost: Number(r.purchaseCost) || Number(r.costPrice) || 0,
+            costPrice: Number(r.costPrice) || 0,
             sellingPrice: Number(r.sellingPrice) || 0,
-            notes: 'Imported'
+            notes: r.notes || 'Imported'
           });
           salesAdded++;
           if (Number(r.extraExpense) > 0) {
             state.expenses.push({
-              id: uid(),
-              date: r.date,
-              title: `Extra Expense — ${r.item}`,
-              category: 'Misc',
-              amount: Number(r.extraExpense),
-              recurring: false,
-              notes: 'Imported with sale'
+              id: uid(), date: r.date || todayISO(), title: `Extra Expense — ${r.item}`,
+              category: 'Misc', amount: Number(r.extraExpense), recurring: false, notes: 'Imported with sale'
             });
             expAdded++;
           }
         } else {
           state.expenses.push({
-            id: uid(),
-            date: r.date,
-            title: r.title,
-            category: r.category || 'Misc',
-            amount: Number(r.amount) || 0,
-            recurring: false,
-            notes: 'Imported'
+            id: uid(), date: r.date || todayISO(), title: r.title || 'Expense',
+            category: r.category || 'Misc', amount: Number(r.amount) || 0, recurring: false, notes: 'Imported'
           });
           expAdded++;
         }
       });
 
+      // Automatically jump dashboard month/year to the imported data's month so user sees their P&L right away!
+      if (latestDate && /^\d{4}-\d{2}-\d{2}$/.test(latestDate)) {
+        const [iy, im] = latestDate.split('-').map(Number);
+        const ySel = document.getElementById('yearSelect');
+        if (!Array.from(ySel.options).some(o => Number(o.value) === iy)) {
+          ySel.insertAdjacentHTML('beforeend', `<option value="${iy}">${iy}</option>`);
+        }
+        ySel.value = iy;
+        document.getElementById('monthSelect').value = im - 1;
+      }
+
       persistState();
       clearImport();
+      clearDiaryQueue();
+      document.getElementById('scanProgressWrap').classList.remove('show');
       renderAll();
       switchView('dashboard');
-      showToast(`Imported ${salesAdded} sales & ${expAdded} expenses!`);
+      showToast(`Saved ${salesAdded} sales${expAdded ? ` & ${expAdded} expenses` : ''}!`);
     }
 
     function clearImport() {
       importWorkbook = null;
       importRawRows = [];
       importParsedRecords = [];
+      diaryWrittenTotals = [];
       document.getElementById('importPreviewCard').style.display = 'none';
     }
 
@@ -2094,13 +2230,11 @@
       if (typeof XLSX === 'undefined') return showToast('Excel library offline');
       const today = todayISO();
       const sample = [
-        { Date: today, Item: 'Banarasi Silk Saree', Category: 'Sarees', Qty: 3, 'Purchase Cost': 1200, 'Cost Price': 1280, 'Selling Price': 1950, 'Extra Expense': 50 },
-        { Date: today, Item: 'Cotton Kurti Set', Category: 'Apparel', Qty: 5, 'Purchase Cost': 450, 'Cost Price': 480, 'Selling Price': 799, 'Extra Expense': 0 },
-        { Date: today, Item: 'Gold-Plated Bangles Box', Category: 'Imitation Jewelry', Qty: 8, 'Purchase Cost': 140, 'Cost Price': 155, 'Selling Price': 299, 'Extra Expense': 20 }
+        { Date: today, Item: 'Banarasi Silk Saree', Category: 'Sarees', Qty: 1, 'Purchase Cost': 1200, 'Cost Price': 1280, 'Selling Price': 1950, 'Extra Expense': 50 },
+        { Date: today, Item: 'Cotton Kurti Set', Category: 'Apparel', Qty: 1, 'Purchase Cost': 450, 'Cost Price': 480, 'Selling Price': 799, 'Extra Expense': 0 }
       ];
-      const ws = XLSX.utils.json_to_sheet(sample);
       const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, 'Shop_PnL_Sample');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(sample), 'Shop_PnL_Sample');
       XLSX.writeFile(wb, 'shop-pnl-sample-template.xlsx');
       showToast('Sample Excel downloaded');
     }
@@ -2116,28 +2250,24 @@
       const summarySheet = [
         { Metric: 'Shop Name', Value: state.settings.shopName },
         { Metric: 'Period', Value: bounds.label },
-        { Metric: 'Total Sales Revenue', Value: m.totalSales },
+        { Metric: 'Total Sales (SP)', Value: m.totalSales },
         { Metric: 'Total Purchase Cost', Value: m.totalPurchase },
-        { Metric: 'Total Cost Price (Landed)', Value: m.totalCost },
+        { Metric: 'Total Cost Price (CP)', Value: m.totalCost },
         { Metric: 'Gross Profit', Value: m.grossProfit },
         { Metric: 'Total Extra Expenses', Value: m.totalExpenses },
         { Metric: 'Net Profit / Loss', Value: m.netProfit },
         { Metric: 'Net Margin (%)', Value: Number(m.netMargin.toFixed(2)) }
       ];
-
       const salesSheet = pSales.map(s => {
         const qty = Number(s.qty) || 1;
         return {
           Date: s.date, Item: s.item, Category: s.category, Qty: qty,
-          'Purchase Cost (Unit)': s.purchaseCost, 'Cost Price (Unit)': s.costPrice, 'Selling Price (Unit)': s.sellingPrice,
-          'Total Cost': s.costPrice * qty, 'Total Sale': s.sellingPrice * qty, 'Gross Profit': (s.sellingPrice - s.costPrice) * qty,
+          'Purchase Cost': s.purchaseCost, 'Cost Price (CP)': s.costPrice, 'Selling Price (SP)': s.sellingPrice,
+          'Total CP': s.costPrice * qty, 'Total SP': s.sellingPrice * qty, 'Gross Profit': (s.sellingPrice - s.costPrice) * qty,
           Notes: s.notes || ''
         };
       });
-
-      const expSheet = pExps.map(e => ({
-        Date: e.date, Title: e.title, Category: e.category, Amount: e.amount, Recurring: e.recurring ? 'Yes' : 'No', Notes: e.notes || ''
-      }));
+      const expSheet = pExps.map(e => ({ Date: e.date, Title: e.title, Category: e.category, Amount: e.amount, Recurring: e.recurring ? 'Yes' : 'No', Notes: e.notes || '' }));
 
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(summarySheet), 'P&L Summary');
@@ -2163,12 +2293,12 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(reader.result);
-          if (!Array.isArray(parsed.sales) || !Array.isArray(parsed.expenses)) throw new Error('Invalid backup');
+          if (!Array.isArray(parsed.sales) || !Array.isArray(parsed.expenses)) throw new Error('Invalid');
           state = parsed;
           persistState();
           syncSettingsUI();
           renderAll();
-          showToast('Backup restored successfully');
+          showToast('Backup restored');
         } catch (err) { showToast('Invalid backup file'); }
       };
       reader.readAsText(file);
@@ -2220,37 +2350,25 @@
 
     function loadDemoData() {
       const now = new Date();
-      const y = now.getFullYear();
-      const m = now.getMonth();
-      const mkDate = (monthOffset, day) => {
-        const d = new Date(y, m + monthOffset, day);
+      const y = now.getFullYear(), m = now.getMonth();
+      const mkDate = (mo, day) => {
+        const d = new Date(y, m + mo, day);
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       };
-
-      const demoSales = [
-        { id: uid(), date: mkDate(0, 2), item: 'Kanjeevaram & Silk Sarees', category: 'Sarees', qty: 6, purchaseCost: 1450, costPrice: 1520, sellingPrice: 2350, notes: 'Festive stock' },
-        { id: uid(), date: mkDate(0, 5), item: 'Kids Festive Kurta Sets', category: 'Kids Wear', qty: 10, purchaseCost: 420, costPrice: 450, sellingPrice: 750, notes: '' },
-        { id: uid(), date: mkDate(0, 8), item: 'Bridal Bangles & Earrings Lot', category: 'Imitation Jewelry', qty: 18, purchaseCost: 130, costPrice: 145, sellingPrice: 295, notes: 'High margin' },
-        { id: uid(), date: mkDate(0, 12), item: 'Cotton Daily Wear Kurtis', category: 'Apparel', qty: 12, purchaseCost: 340, costPrice: 365, sellingPrice: 590, notes: '' },
-        { id: uid(), date: mkDate(0, 14), item: 'Clearance Stock Tees', category: 'Apparel', qty: 5, purchaseCost: 260, costPrice: 280, sellingPrice: 240, notes: 'Discounted clearance' },
-        { id: uid(), date: mkDate(-1, 6), item: 'Designer Sarees Batch', category: 'Sarees', qty: 8, purchaseCost: 1100, costPrice: 1180, sellingPrice: 1850, notes: '' },
-        { id: uid(), date: mkDate(-1, 15), item: 'Imitation Jewelry Assorted', category: 'Imitation Jewelry', qty: 25, purchaseCost: 110, costPrice: 125, sellingPrice: 260, notes: '' },
-        { id: uid(), date: mkDate(-2, 10), item: 'Apparel & Kids Combo', category: 'Apparel', qty: 16, purchaseCost: 390, costPrice: 410, sellingPrice: 680, notes: '' }
+      state.sales = [
+        { id: uid(), date: mkDate(0, 3), item: 'Kurti', category: 'Apparel', qty: 1, purchaseCost: 250, costPrice: 250, sellingPrice: 500, notes: 'Diary sample' },
+        { id: uid(), date: mkDate(0, 3), item: 'Suit Salwar', category: 'Apparel', qty: 1, purchaseCost: 170, costPrice: 170, sellingPrice: 320, notes: '' },
+        { id: uid(), date: mkDate(0, 3), item: 'Saree + Saree (Grouped)', category: 'Sarees', qty: 1, purchaseCost: 240, costPrice: 240, sellingPrice: 500, notes: 'Grouped CP: 80+160' },
+        { id: uid(), date: mkDate(0, 3), item: 'Mangalsutra (x3 Grouped)', category: 'Imitation Jewelry', qty: 1, purchaseCost: 164, costPrice: 164, sellingPrice: 350, notes: 'Grouped CP: 70+64+30' },
+        { id: uid(), date: mkDate(-1, 10), item: 'Designer Sarees Batch', category: 'Sarees', qty: 4, purchaseCost: 1100, costPrice: 1150, sellingPrice: 1850, notes: '' }
       ];
-      const demoExps = [
+      state.expenses = [
         { id: uid(), date: mkDate(0, 1), title: 'Shop Rent', category: 'Rent', amount: 8500, recurring: true, notes: '' },
-        { id: uid(), date: mkDate(0, 3), title: 'Electricity Bill', category: 'Electricity', amount: 2150, recurring: true, notes: '' },
-        { id: uid(), date: mkDate(0, 5), title: 'Staff Salary', category: 'Staff Salary', amount: 9000, recurring: true, notes: '' },
-        { id: uid(), date: mkDate(0, 10), title: 'Carry Bags & Boxes', category: 'Packaging', amount: 1100, recurring: false, notes: '' },
-        { id: uid(), date: mkDate(-1, 1), title: 'Shop Rent', category: 'Rent', amount: 8500, recurring: true, notes: '' },
-        { id: uid(), date: mkDate(-1, 5), title: 'Staff Salary', category: 'Staff Salary', amount: 9000, recurring: true, notes: '' },
-        { id: uid(), date: mkDate(-2, 1), title: 'Shop Rent', category: 'Rent', amount: 8500, recurring: true, notes: '' }
+        { id: uid(), date: mkDate(0, 5), title: 'Electricity Bill', category: 'Electricity', amount: 1800, recurring: true, notes: '' }
       ];
-      state.sales = demoSales;
-      state.expenses = demoExps;
       persistState();
       renderAll();
-      showToast('Sample shop data loaded');
+      showToast('Sample data loaded');
     }
 
     function clearAllData() {
@@ -2262,7 +2380,7 @@
       showToast('All data cleared');
     }
 
-    // ==================== NAVIGATION & HELPERS ====================
+    // ==================== NAVIGATION & PWA ====================
     function switchView(name) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById(`view-${name}`).classList.add('active');
@@ -2271,11 +2389,6 @@
       if (name === 'dashboard') renderCharts();
     }
 
-    function escapeHTML(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-    }
-
-    // ==================== ANDROID PWA INSTALL & SW ====================
     let deferredPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
