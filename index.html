@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>Shop P&amp;L — Profit &amp; Loss + Diary Scanner</title>
+  <title>Shop P&amp;L v3 — Profit, Loss &amp; Stock Tracker</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -30,6 +30,8 @@
       --info-light: #dbeafe;
       --purple: #7c3aed;
       --purple-light: #ede9fe;
+      --teal: #0d9488;
+      --teal-light: #ccfbf1;
       --bg: #f1f5f9;
       --surface: #ffffff;
       --surface-2: #f8fafc;
@@ -55,21 +57,14 @@
 
     /* Top App Bar */
     .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
+      position: sticky; top: 0; z-index: 40;
       background: linear-gradient(135deg, #065f46 0%, #059669 100%);
-      color: #fff;
-      padding: 14px 16px 12px;
+      color: #fff; padding: 14px 16px 12px;
       box-shadow: 0 2px 12px rgba(5, 150, 105, 0.25);
     }
     .header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      max-width: 960px;
-      margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; max-width: 960px; margin: 0 auto;
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-icon {
@@ -80,12 +75,11 @@
     }
     .brand h1 { font-size: 17px; font-weight: 700; line-height: 1.2; }
     .brand small { font-size: 11px; opacity: 0.85; display: block; }
-    .header-actions { display: flex; gap: 8px; align-items: center; }
+    .header-actions { display: flex; gap: 6px; align-items: center; }
     .icon-btn {
-      background: rgba(255,255,255,0.16);
-      border: none; color: #fff; border-radius: 10px;
-      padding: 7px 11px; font-size: 12px; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(255,255,255,0.16); border: none; color: #fff;
+      border-radius: 10px; padding: 7px 10px; font-size: 12px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
     }
     .icon-btn:active { transform: scale(0.96); background: rgba(255,255,255,0.26); }
 
@@ -113,14 +107,15 @@
       display: flex; flex-direction: column; gap: 10px;
     }
     .pill-group {
-      display: grid; grid-template-columns: repeat(3, 1fr);
+      display: grid; grid-template-columns: repeat(4, 1fr);
       background: var(--bg); padding: 4px; border-radius: 12px; gap: 4px;
     }
     .pill-group.two { grid-template-columns: repeat(2, 1fr); }
     .pill {
-      border: none; background: transparent; padding: 8px 6px;
-      border-radius: 9px; font-size: 12px; font-weight: 600;
+      border: none; background: transparent; padding: 8px 4px;
+      border-radius: 9px; font-size: 11px; font-weight: 700;
       color: var(--text-muted); cursor: pointer; transition: all 0.15s;
+      white-space: nowrap;
     }
     .pill.active { background: var(--surface); color: var(--primary-dark); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
     .period-selectors { display: flex; gap: 8px; align-items: center; }
@@ -138,7 +133,7 @@
     .hero-card.profit { background: linear-gradient(135deg, #047857 0%, #10b981 100%); }
     .hero-card.loss { background: linear-gradient(135deg, #be123c 0%, #f43f5e 100%); box-shadow: 0 8px 20px rgba(225, 29, 72, 0.22); }
     .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .hero-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; opacity: 0.9; font-weight: 600; }
+    .hero-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; opacity: 0.92; font-weight: 700; }
     .hero-badge {
       background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 99px;
       font-size: 11px; font-weight: 700; backdrop-filter: blur(4px);
@@ -146,23 +141,29 @@
     .hero-amount { font-size: 32px; font-weight: 800; margin: 6px 0 10px; letter-spacing: -0.5px; }
     .hero-meta {
       display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; opacity: 0.95;
-      border-top: 1px solid rgba(255,255,255,0.2); padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.22); padding-top: 10px;
     }
 
-    /* KPI Grid */
+    /* 6-Card KPI Grid (2x3 mobile, 3x2 desktop) */
     .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
-    @media (min-width: 700px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 700px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
     .kpi-card {
       background: var(--surface); border-radius: var(--radius); padding: 13px;
       box-shadow: var(--shadow); border: 1px solid rgba(226, 232, 240, 0.7);
     }
-    .kpi-title { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi-card.stock-highlight {
+      background: linear-gradient(135deg, #f5f3ff 0%, #ffffff 100%);
+      border-color: #c4b5fd;
+    }
+    .kpi-title { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
     .kpi-val { font-size: 19px; font-weight: 800; margin-top: 4px; color: var(--text); }
     .kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
     .text-green { color: var(--primary-dark); }
     .text-red { color: var(--danger); }
     .text-blue { color: var(--info); }
     .text-amber { color: var(--warning); }
+    .text-purple { color: var(--purple); }
+    .text-teal { color: var(--teal); }
 
     /* Quick Actions */
     .quick-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
@@ -181,8 +182,8 @@
     }
     .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
     .card-title { font-size: 15px; font-weight: 700; }
-    .chart-box { position: relative; height: 230px; width: 100%; }
-    .chart-box-sm { position: relative; height: 220px; width: 100%; }
+    .chart-box { position: relative; height: 235px; width: 100%; }
+    .chart-box-sm { position: relative; height: 225px; width: 100%; }
     .charts-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 768px) { .charts-grid { grid-template-columns: 1.5fr 1fr; } }
 
@@ -194,7 +195,7 @@
       font-size: 14px; color: var(--text); font-family: inherit;
     }
     .input:focus { outline: 2px solid rgba(5,150,105,0.25); border-color: var(--primary); }
-    .search-input { flex: 1; min-width: 160px; }
+    .search-input { flex: 1; min-width: 150px; }
 
     .entry-list { display: flex; flex-direction: column; gap: 10px; }
     .entry-item {
@@ -210,6 +211,7 @@
     .badge-blue { background: var(--info-light); color: var(--info); }
     .badge-amber { background: var(--warning-light); color: var(--warning); }
     .badge-purple { background: var(--purple-light); color: var(--purple); }
+    .badge-teal { background: var(--teal-light); color: var(--teal); }
     .badge-gray { background: #e2e8f0; color: #334155; }
 
     .entry-nums {
@@ -231,6 +233,7 @@
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-purple { background: var(--purple); color: #fff; }
+    .btn-teal { background: var(--teal); color: #fff; }
     .btn-secondary { background: #e2e8f0; color: var(--text); }
     .btn-danger { background: var(--danger-light); color: var(--danger); }
     .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
@@ -249,9 +252,7 @@
     .dropzone p { font-size: 12px; color: var(--text-muted); }
 
     /* Photo Queue Thumbnails */
-    .thumb-strip {
-      display: flex; gap: 10px; overflow-x: auto; padding: 8px 2px; margin-top: 10px;
-    }
+    .thumb-strip { display: flex; gap: 10px; overflow-x: auto; padding: 8px 2px; margin-top: 10px; }
     .thumb-card {
       position: relative; flex: 0 0 88px; height: 112px; border-radius: 10px;
       overflow: hidden; border: 2px solid var(--border); background: #0f172a; cursor: pointer;
@@ -278,10 +279,7 @@
     .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #7c3aed, #10b981); transition: width 0.25s; }
 
     /* Checksum / Verification Box */
-    .verify-box {
-      border-radius: 12px; padding: 10px 12px; margin-bottom: 10px;
-      font-size: 12px; line-height: 1.45;
-    }
+    .verify-box { border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; font-size: 12px; line-height: 1.45; }
     .verify-ok { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
     .verify-warn { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
 
@@ -298,10 +296,10 @@
       border-radius: 6px; font-size: 12px; color: var(--text); font-family: inherit;
     }
     .cell-in:focus { border-color: var(--primary); background: #fff; outline: none; }
-    .cell-num { width: 68px; font-weight: 700; text-align: right; }
+    .cell-num { width: 72px; font-weight: 700; text-align: right; }
     .cell-date { width: 114px; }
     .cell-item { width: 155px; font-weight: 600; }
-    .cell-cat { width: 108px; }
+    .cell-cat { width: 105px; }
 
     /* Bottom Navigation */
     .bottom-nav {
@@ -335,7 +333,7 @@
     }
     .fab:active { transform: scale(0.93); }
 
-    /* Modal / Lightbox */
+    /* Modal / Bottom Sheet */
     .modal-backdrop {
       display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
       z-index: 100; align-items: flex-end; justify-content: center; backdrop-filter: blur(2px);
@@ -424,8 +422,9 @@
       <div class="period-bar">
         <div class="pill-group">
           <button class="pill active" data-mode="month" onclick="setPeriodMode('month')">Monthly</button>
-          <button class="pill" data-mode="year" onclick="setPeriodMode('year')">Calendar Year</button>
-          <button class="pill" data-mode="fy" onclick="setPeriodMode('fy')">FY (Apr–Mar)</button>
+          <button class="pill" data-mode="shop_year" onclick="setPeriodMode('shop_year')">Feb–Jan Yr</button>
+          <button class="pill" data-mode="year" onclick="setPeriodMode('year')">Jan–Dec Yr</button>
+          <button class="pill" data-mode="fy" onclick="setPeriodMode('fy')">FY Apr–Mar</button>
         </div>
         <div class="period-selectors">
           <select id="monthSelect" onchange="renderAll()"></select>
@@ -437,12 +436,12 @@
       <div id="welcomeCard" class="card" style="display:none; background:#ecfdf5; border-color:#a7f3d0;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
           <div>
-            <strong style="color:#065f46; font-size:14px;">Welcome to Shop P&amp;L Tracker!</strong>
-            <p style="font-size:12px; color:#047857; margin-top:2px;">Upload handwritten diary photos at month-end, import Excel/PDF, or add sales manually.</p>
+            <strong style="color:#065f46; font-size:14px;">Welcome to Shop P&amp;L v3!</strong>
+            <p style="font-size:12px; color:#047857; margin-top:2px;">Import your Excel history, scan handwritten diary photos, or log wholesale stock purchases.</p>
           </div>
           <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary btn-sm" onclick="openFileImporter()">📄 Import Excel</button>
             <button class="btn btn-purple btn-sm" onclick="openDiaryScanner()">📷 Scan Diary</button>
-            <button class="btn btn-primary btn-sm" onclick="loadDemoData()">Load Demo</button>
           </div>
         </div>
       </div>
@@ -456,12 +455,12 @@
         <div class="hero-amount" id="heroNetProfit">₹0</div>
         <div class="hero-meta">
           <span>Gross Profit: <strong id="heroGrossProfit">₹0</strong></span>
-          <span>Items Sold: <strong id="heroQty">0</strong></span>
+          <span>Stock in Shop: <strong id="heroStockInShop">₹0</strong></span>
           <span id="heroTrend"></span>
         </div>
       </div>
 
-      <!-- 4 KPI Cards -->
+      <!-- 6 KPI Cards -->
       <div class="kpi-grid">
         <div class="kpi-card">
           <div class="kpi-title">Total Sales (SP)</div>
@@ -469,19 +468,29 @@
           <div class="kpi-sub" id="kpiSalesCount">0 entries</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-title">Purchase Cost</div>
-          <div class="kpi-val" id="kpiPurchase">₹0</div>
-          <div class="kpi-sub">Base buy rate</div>
+          <div class="kpi-title">Cost Price (Sold CP)</div>
+          <div class="kpi-val text-amber" id="kpiCostPrice">₹0</div>
+          <div class="kpi-sub" id="kpiSoldQty">0 items sold</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-title">Cost Price (CP)</div>
-          <div class="kpi-val text-amber" id="kpiCostPrice">₹0</div>
-          <div class="kpi-sub" id="kpiLandingDiff">Landed cost</div>
+          <div class="kpi-title">Purchase Cost (Stock)</div>
+          <div class="kpi-val text-teal" id="kpiPurchase">₹0</div>
+          <div class="kpi-sub">Shopping for store</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-title">Extra Expenses</div>
           <div class="kpi-val text-red" id="kpiExpenses">₹0</div>
           <div class="kpi-sub" id="kpiExpensesCount">0 bills</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Gross Profit</div>
+          <div class="kpi-val text-green" id="kpiGrossProfit">₹0</div>
+          <div class="kpi-sub">SP minus Sold CP</div>
+        </div>
+        <div class="kpi-card stock-highlight">
+          <div class="kpi-title" style="color:var(--purple);">Stock in Shop</div>
+          <div class="kpi-val text-purple" id="kpiStockCumulative">₹0</div>
+          <div class="kpi-sub" id="kpiStockPeriod">Period change: ₹0</div>
         </div>
       </div>
 
@@ -495,13 +504,13 @@
           <div class="qa-ico" style="background:#d1fae5;color:#047857;">＋</div>
           <span>Add Sale</span>
         </button>
+        <button class="qa-btn" onclick="openModal('stock')">
+          <div class="qa-ico" style="background:#ccfbf1;color:#0d9488;">📦</div>
+          <span>Stock Buy</span>
+        </button>
         <button class="qa-btn" onclick="openModal('expense')">
           <div class="qa-ico" style="background:#ffe4e6;color:#e11d48;">🧾</div>
           <span>Expense</span>
-        </button>
-        <button class="qa-btn" onclick="openFileImporter()">
-          <div class="qa-ico" style="background:#dbeafe;color:#2563eb;">📄</div>
-          <span>Excel / PDF</span>
         </button>
       </div>
 
@@ -509,7 +518,7 @@
       <div class="charts-grid">
         <div class="card">
           <div class="card-head">
-            <div class="card-title" id="barChartTitle">Monthly P&amp;L Trend</div>
+            <div class="card-title" id="barChartTitle">12-Month P&amp;L Overview</div>
             <span class="badge badge-gray" id="barChartYearBadge">2026</span>
           </div>
           <div class="chart-box"><canvas id="trendChart"></canvas></div>
@@ -529,7 +538,7 @@
       <!-- Category Margin Summary Table -->
       <div class="card">
         <div class="card-head">
-          <div class="card-title">Category Profit Summary</div>
+          <div class="card-title">Category Summary</div>
           <span class="badge badge-green" id="catPeriodBadge">Period</span>
         </div>
         <div class="table-wrap" style="max-height:none;">
@@ -537,11 +546,11 @@
             <thead>
               <tr>
                 <th>Category</th>
-                <th>Qty</th>
                 <th>Purchase</th>
-                <th>Cost Price</th>
-                <th>Sales</th>
+                <th>Sold CP</th>
+                <th>Sales (SP)</th>
                 <th>Gross P&amp;L</th>
+                <th>Stock Δ</th>
               </tr>
             </thead>
             <tbody id="categorySummaryBody"></tbody>
@@ -550,20 +559,24 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 2: SALES / P&L ENTRIES ==================== -->
+    <!-- ==================== VIEW 2: SALES & STOCK ENTRIES ==================== -->
     <section id="view-sales" class="view">
       <div class="card" style="padding:12px;">
         <div class="toolbar" style="margin-bottom:8px;">
           <input type="text" id="salesSearch" class="input search-input" placeholder="Search item, category, notes..." oninput="renderSalesList()" />
           <select id="salesFilter" class="input" style="width:auto;" onchange="renderSalesList()">
-            <option value="all">All</option>
+            <option value="all">All Entries</option>
             <option value="profit">Profit Only</option>
             <option value="loss">Loss Only</option>
+            <option value="stock">Stock Buys Only</option>
           </select>
         </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--text-muted);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; font-size:12px; color:var(--text-muted);">
           <span id="salesListSummary">Showing 0 entries</span>
-          <button class="btn btn-primary btn-sm" onclick="openModal('sale')">+ New Entry</button>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-teal btn-sm" onclick="openModal('stock')">+ Stock Buy</button>
+            <button class="btn btn-primary btn-sm" onclick="openModal('sale')">+ Sale</button>
+          </div>
         </div>
       </div>
       <div id="salesList" class="entry-list"></div>
@@ -588,7 +601,6 @@
 
     <!-- ==================== VIEW 4: SCAN DIARY / IMPORT EXCEL & PDF ==================== -->
     <section id="view-import" class="view">
-      <!-- Mode Switcher inside Import -->
       <div class="card" style="padding:10px;">
         <div class="pill-group two">
           <button class="pill active" id="tabBtnDiary" onclick="switchImportTab('diary')">📷 Diary Photo Scanner</button>
@@ -607,7 +619,6 @@
             <span class="badge badge-purple">Multi-Page AI</span>
           </div>
 
-          <!-- Inline Gemini Key Setup (shown if key not saved yet) -->
           <div id="inlineKeyBox" style="background:#fef3c7; border:1px solid #fcd34d; border-radius:12px; padding:11px; margin-bottom:12px; display:none;">
             <div style="font-size:12px; font-weight:700; color:#92400e; margin-bottom:6px;">🔑 One-Time Setup: Paste Free Google AI Studio API Key</div>
             <div style="display:flex; gap:6px;">
@@ -632,7 +643,6 @@
             </div>
           </div>
 
-          <!-- Multi-Photo Picker & Camera -->
           <div class="dropzone purple-zone" onclick="document.getElementById('diaryPhotoInput').click()">
             <div class="dropzone-icon">📸</div>
             <h3>Select Diary Photos (1 or Entire Month)</h3>
@@ -640,7 +650,6 @@
             <input type="file" id="diaryPhotoInput" accept="image/*" multiple style="display:none;" onchange="handleDiaryPhotos(event)" />
           </div>
 
-          <!-- Queued Photos Preview Strip -->
           <div id="diaryQueueWrap" style="display:none; margin-top:12px;">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <strong style="font-size:13px;" id="diaryQueueCount">0 pages selected</strong>
@@ -655,7 +664,6 @@
             </button>
           </div>
 
-          <!-- Progress Bar -->
           <div id="scanProgressWrap" class="progress-wrap">
             <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
               <span id="scanProgressText">Scanning page 1...</span>
@@ -678,7 +686,7 @@
             <label>Import As</label>
             <select id="importTarget" class="input" onchange="rebuildImportPreview()">
               <option value="sales">Sales / Product P&amp;L (Purchase Cost, Cost Price, Selling Price)</option>
-              <option value="expenses">Extra Expenses (Rent, Bills, Transport, Staff)</option>
+              <option value="expenses">Extra Expenses (Rent, Bills, Fittings, Misc)</option>
             </select>
           </div>
 
@@ -701,14 +709,14 @@
           <select id="sheetSelector" class="input" style="width:auto;display:none;" onchange="loadSelectedSheet()"></select>
         </div>
 
-        <!-- Diary Total Verification Checksum Banner -->
         <div id="diaryVerifyBox" style="display:none;"></div>
 
-        <!-- Live Totals Bar for Selected Import Rows -->
-        <div id="importTotalsBar" style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px; background:var(--surface-2); padding:10px; border-radius:12px; border:1px solid var(--border); text-align:center;">
-          <div><div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;">Total CP</div><strong id="impSumCP" class="text-amber">₹0</strong></div>
-          <div><div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;">Total SP</div><strong id="impSumSP" class="text-blue">₹0</strong></div>
-          <div><div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;">Est. Profit</div><strong id="impSumProfit" class="text-green">₹0</strong></div>
+        <!-- Live Totals Bar -->
+        <div id="importTotalsBar" style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:10px; background:var(--surface-2); padding:10px 6px; border-radius:12px; border:1px solid var(--border); text-align:center;">
+          <div><div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;">Purchase</div><strong id="impSumPurch" class="text-teal">₹0</strong></div>
+          <div><div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;">Sold CP</div><strong id="impSumCP" class="text-amber">₹0</strong></div>
+          <div><div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;">Sales SP</div><strong id="impSumSP" class="text-blue">₹0</strong></div>
+          <div><div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;">Net P&amp;L</div><strong id="impSumProfit" class="text-green">₹0</strong></div>
         </div>
 
         <!-- Column Mapper (only for Excel/CSV) -->
@@ -725,7 +733,12 @@
           </table>
         </div>
 
-        <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+        <label style="display:flex; align-items:center; gap:8px; margin-top:12px; font-size:12px; font-weight:600; color:var(--text); cursor:pointer;">
+          <input type="checkbox" id="replaceDuplicatesChk" checked style="width:17px;height:17px;" />
+          <span>Update/replace matching existing entries (prevents duplicates on re-import)</span>
+        </label>
+
+        <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
           <button class="btn btn-outline btn-sm" id="addBlankRowBtn" onclick="addBlankImportRow()">+ Add Row</button>
           <button class="btn btn-primary" style="flex:1;" onclick="commitImport()">✓ Save Selected to App</button>
           <button class="btn btn-secondary" onclick="clearImport()">Cancel</button>
@@ -768,13 +781,13 @@
       </div>
 
       <div class="card">
-        <div class="card-head"><div class="card-title">Optional Cloud Sync (Firebase RTDB)</div></div>
+        <div class="card-head"><div class="card-title">Cloud Sync (Firebase RTDB)</div></div>
         <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">
           Sync data between Android phone &amp; laptop using your Firebase Realtime Database URL.
         </p>
         <div class="form-group">
           <label>Firebase Realtime DB URL</label>
-          <input type="url" id="setFirebaseUrl" class="input" placeholder="https://your-project-default-rtdb.firebaseio.com" />
+          <input type="url" id="setFirebaseUrl" class="input" placeholder="https://your-project-default-rtdb.firebasedatabase.app" />
         </div>
         <div style="display:flex; gap:8px;">
           <button class="btn btn-primary" style="flex:1;" onclick="syncPushFirebase()">⬆ Push to Cloud</button>
@@ -789,7 +802,7 @@
           <button class="btn btn-outline" onclick="window.print()">🖨 Print / PDF</button>
           <button class="btn btn-secondary" onclick="exportJSONBackup()">💾 Backup JSON</button>
           <button class="btn btn-secondary" onclick="document.getElementById('restoreInput').click()">📂 Restore JSON</button>
-          <button class="btn btn-outline" onclick="loadDemoData()">✨ Load Demo Data</button>
+          <button class="btn btn-outline" onclick="openFileImporter()">📄 Import Excel</button>
           <button class="btn btn-danger" onclick="clearAllData()">🗑 Reset All Data</button>
         </div>
         <input type="file" id="restoreInput" accept=".json" style="display:none;" onchange="restoreJSONBackup(event)" />
@@ -813,7 +826,7 @@
       <span class="nav-pill">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
       </span>
-      <span>Sales</span>
+      <span>Sales/Stock</span>
     </button>
     <button class="nav-btn" data-view="expenses" onclick="switchView('expenses')">
       <span class="nav-pill">
@@ -859,6 +872,8 @@
               <option value="Imitation Jewelry"></option>
               <option value="Blouse & Dress Material"></option>
               <option value="Undergarments"></option>
+              <option value="Monthly Ledger"></option>
+              <option value="Stock Purchase"></option>
               <option value="General"></option>
             </datalist>
           </div>
@@ -871,24 +886,24 @@
             <input type="number" id="saleQty" class="input" min="1" step="any" value="1" required oninput="updateSalePreview()" />
           </div>
           <div class="form-group">
-            <label>Purchase Cost (per unit)</label>
-            <input type="number" id="salePurchaseCost" class="input" min="0" step="any" placeholder="Supplier rate" required oninput="syncCostPrice(); updateSalePreview();" />
+            <label>Purchase Cost (Stock Bought)</label>
+            <input type="number" id="salePurchaseCost" class="input" min="0" step="any" value="0" placeholder="0 if sold from stock" oninput="updateSalePreview()" />
           </div>
           <div class="form-group">
-            <label>Cost Price (CP / unit)</label>
-            <input type="number" id="saleCostPrice" class="input" min="0" step="any" placeholder="Landed cost" required oninput="costPriceTouched=true; updateSalePreview();" />
+            <label>Cost Price (Sold CP / unit)</label>
+            <input type="number" id="saleCostPrice" class="input" min="0" step="any" placeholder="Left column CP" required oninput="updateSalePreview()" />
           </div>
           <div class="form-group">
             <label>Selling Price (SP / unit)</label>
-            <input type="number" id="saleSellingPrice" class="input" min="0" step="any" placeholder="Customer price" required oninput="updateSalePreview()" />
+            <input type="number" id="saleSellingPrice" class="input" min="0" step="any" placeholder="Right column SP" required oninput="updateSalePreview()" />
           </div>
           <div class="form-group full">
-            <label>Extra Expense on this Item (Optional)</label>
+            <label>Extra Expense (Optional — auto-logged)</label>
             <input type="number" id="saleExtraExpense" class="input" min="0" step="any" placeholder="0" oninput="updateSalePreview()" />
           </div>
           <div class="form-group full">
             <label>Notes (Optional)</label>
-            <input type="text" id="saleNotes" class="input" placeholder="Supplier or combo breakdown" />
+            <input type="text" id="saleNotes" class="input" placeholder="Supplier or combo details" />
           </div>
         </div>
         <div class="live-calc">
@@ -899,6 +914,47 @@
           <span id="liveSaleMargin" class="badge badge-green">0% Margin</span>
         </div>
         <button type="submit" class="btn btn-primary btn-block">Save Entry</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: WHOLESALE STOCK BUY ==================== -->
+  <div id="stockModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('stock')">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Log Wholesale Stock Purchase</h2>
+        <button class="close-btn" onclick="closeModal('stock')">✕</button>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">
+        Records shopping for the store. Increases <strong>Purchase Cost</strong> &amp; <strong>Stock in Shop</strong> without affecting sales profit.
+      </p>
+      <form id="stockForm" onsubmit="saveStockPurchase(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="stockDate" class="input" required />
+          </div>
+          <div class="form-group">
+            <label>Supplier / Lot Name</label>
+            <input type="text" id="stockDesc" class="input" placeholder="e.g. Surat Saree Lot" required />
+          </div>
+          <div class="form-group full">
+            <label>Purchase Amount (supports sums like 25522+30303)</label>
+            <input type="text" id="stockExpr" class="input" placeholder="e.g. 25522+30303" required oninput="updateStockExprPreview()" />
+          </div>
+          <div class="form-group full">
+            <label>Notes (Optional)</label>
+            <input type="text" id="stockNotes" class="input" placeholder="Bill numbers or transport note" />
+          </div>
+        </div>
+        <div class="live-calc">
+          <div>
+            <div style="font-size:11px;color:var(--text-muted);">Calculated Stock Purchase Total</div>
+            <strong id="liveStockTotal" class="text-teal" style="font-size:18px;">₹0</strong>
+          </div>
+          <span class="badge badge-teal">+ Stock in Shop</span>
+        </div>
+        <button type="submit" class="btn btn-teal btn-block">Save Stock Purchase</button>
       </form>
     </div>
   </div>
@@ -925,18 +981,18 @@
               <option value="Staff Salary">Staff Salary</option>
               <option value="Transport">Transport / Freight</option>
               <option value="Packaging">Packaging / Bags</option>
-              <option value="Maintenance">Maintenance</option>
+              <option value="Maintenance">Maintenance / Fittings</option>
               <option value="Marketing">Marketing / Ads</option>
-              <option value="Misc">Miscellaneous</option>
+              <option value="Misc">Miscellaneous / Monthly</option>
             </select>
           </div>
           <div class="form-group full">
             <label>Expense Title</label>
-            <input type="text" id="expTitle" class="input" placeholder="e.g. Electricity Bill, Staff Wages" required />
+            <input type="text" id="expTitle" class="input" placeholder="e.g. Monthly Shop Expense, Rent, Electricity" required />
           </div>
           <div class="form-group full">
             <label>Amount</label>
-            <input type="number" id="expAmount" class="input" min="0" step="any" placeholder="0" required />
+            <input type="number" id="expAmount" class="input" min="0" step="any" placeholder="5000" required />
           </div>
           <div class="form-group full">
             <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
@@ -964,7 +1020,6 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div id="toast" class="toast"></div>
 
   <script>
@@ -984,19 +1039,17 @@
       }
     };
 
-    let periodMode = 'month';
-    let costPriceTouched = false;
+    let periodMode = 'month'; // 'month' | 'shop_year' | 'year' | 'fy'
     let trendChartInstance = null;
     let breakdownChartInstance = null;
 
-    // Import & Diary Scanner Buffers
-    let diaryQueue = []; // { id, name, dataUrl, base64, status }
-    let diaryWrittenTotals = []; // { page, date, cp, sp }
+    let diaryQueue = [];
+    let diaryWrittenTotals = [];
     let importWorkbook = null;
     let importRawRows = [];
     let importHeaders = [];
     let importParsedRecords = [];
-    let importSourceMode = 'diary'; // 'diary' | 'excel' | 'pdf'
+    let importSourceMode = 'diary';
 
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
@@ -1049,18 +1102,37 @@
       return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
-    // ==================== INITIALIZATION ====================
+    function evalSumExpression(str) {
+      const parts = String(str || '').replace(/[₹$€£,\s]/g, '').split('+').filter(Boolean);
+      return parts.reduce((acc, p) => {
+        const n = parseFloat(p);
+        return acc + (isNaN(n) ? 0 : n);
+      }, 0);
+    }
+
+    // ==================== INITIALIZATION & PERIOD BOUNDS ====================
+    function populateYearDropdown(preserveVal) {
+      const ySel = document.getElementById('yearSelect');
+      const nowYear = new Date().getFullYear();
+      let minYear = Math.min(2023, nowYear - 3);
+      state.sales.forEach(s => { const y = parseInt((s.date || '').slice(0, 4), 10); if (y && y < minYear) minYear = y; });
+      const maxYear = nowYear + 1;
+      const currentSelected = preserveVal !== undefined ? Number(preserveVal) : (Number(ySel.value) || nowYear);
+
+      let html = '';
+      for (let y = maxYear; y >= minYear; y--) {
+        let label = `${y}`;
+        if (periodMode === 'shop_year') label = `Shop Yr ${y}-${String(y + 1).slice(-2)} (Feb–Jan)`;
+        else if (periodMode === 'fy') label = `FY ${y}-${String(y + 1).slice(-2)} (Apr–Mar)`;
+        html += `<option value="${y}" ${y === currentSelected ? 'selected' : ''}>${label}</option>`;
+      }
+      ySel.innerHTML = html;
+    }
+
     function initSelectors() {
       const now = new Date();
-      const mSel = document.getElementById('monthSelect');
-      const ySel = document.getElementById('yearSelect');
-      mSel.innerHTML = MONTHS.map((m, i) => `<option value="${i}" ${i === now.getMonth() ? 'selected' : ''}>${m}</option>`).join('');
-      const curYear = now.getFullYear();
-      let yHtml = '';
-      for (let y = curYear + 1; y >= curYear - 5; y--) {
-        yHtml += `<option value="${y}" ${y === curYear ? 'selected' : ''}>${y}</option>`;
-      }
-      ySel.innerHTML = yHtml;
+      document.getElementById('monthSelect').innerHTML = MONTHS.map((m, i) => `<option value="${i}" ${i === now.getMonth() ? 'selected' : ''}>${m}</option>`).join('');
+      populateYearDropdown(now.getFullYear());
       document.getElementById('diaryFallbackDate').value = todayISO();
     }
 
@@ -1079,22 +1151,14 @@
       state.settings.geminiApiKey = k;
       persistState();
       syncSettingsUI();
-      showToast('API Key saved! Now select your diary photos.');
+      showToast('API Key saved!');
     }
 
     function setPeriodMode(mode) {
       periodMode = mode;
       document.querySelectorAll('.period-bar .pill').forEach(p => p.classList.toggle('active', p.dataset.mode === mode));
       document.getElementById('monthSelect').style.display = mode === 'month' ? 'block' : 'none';
-      const ySel = document.getElementById('yearSelect');
-      const selectedVal = Number(ySel.value) || new Date().getFullYear();
-      const curYear = new Date().getFullYear();
-      let yHtml = '';
-      for (let y = curYear + 1; y >= curYear - 5; y--) {
-        const label = mode === 'fy' ? `FY ${y}-${String(y + 1).slice(-2)}` : `${y}`;
-        yHtml += `<option value="${y}" ${y === selectedVal ? 'selected' : ''}>${label}</option>`;
-      }
-      ySel.innerHTML = yHtml;
+      populateYearDropdown();
       renderAll();
     }
 
@@ -1106,6 +1170,8 @@
         const lastDay = new Date(y, m + 1, 0).getDate();
         const end = `${y}-${String(m + 1).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
         return { start, end, label: `${MONTHS[m]} ${y}`, month: m, year: y };
+      } else if (periodMode === 'shop_year') {
+        return { start: `${y}-02-01`, end: `${y + 1}-01-31`, label: `Feb ${y} – Jan ${y + 1}`, month: null, year: y };
       } else if (periodMode === 'year') {
         return { start: `${y}-01-01`, end: `${y}-12-31`, label: `Year ${y}`, month: null, year: y };
       } else {
@@ -1121,16 +1187,32 @@
       let totalSales = 0, totalPurchase = 0, totalCost = 0, totalQty = 0;
       salesArr.forEach(s => {
         const qty = Number(s.qty) || 1;
-        totalQty += qty;
-        totalSales += (Number(s.sellingPrice) || 0) * qty;
-        totalPurchase += (Number(s.purchaseCost) || 0) * qty;
-        totalCost += (Number(s.costPrice) || 0) * qty;
+        const sp = Number(s.sellingPrice) || 0;
+        const cp = Number(s.costPrice) || 0;
+        const pc = Number(s.purchaseCost) || 0;
+        if (sp > 0 || cp > 0) totalQty += qty;
+        totalSales += sp * qty;
+        totalPurchase += pc * qty;
+        totalCost += cp * qty;
       });
       const totalExpenses = expArr.reduce((acc, e) => acc + (Number(e.amount) || 0), 0);
       const grossProfit = totalSales - totalCost;
       const netProfit = grossProfit - totalExpenses;
       const netMargin = totalSales > 0 ? (netProfit / totalSales) * 100 : 0;
-      return { totalSales, totalPurchase, totalCost, totalExpenses, grossProfit, netProfit, netMargin, totalQty };
+      const periodStockDelta = totalPurchase - totalCost;
+      return { totalSales, totalPurchase, totalCost, totalExpenses, grossProfit, netProfit, netMargin, totalQty, periodStockDelta };
+    }
+
+    function computeCumulativeStockUpTo(endDate) {
+      let cumPurchase = 0, cumSoldCP = 0;
+      state.sales.forEach(s => {
+        if (s.date <= endDate) {
+          const qty = Number(s.qty) || 1;
+          cumPurchase += (Number(s.purchaseCost) || 0) * qty;
+          cumSoldCP += (Number(s.costPrice) || 0) * qty;
+        }
+      });
+      return cumPurchase - cumSoldCP;
     }
 
     // ==================== RENDER DASHBOARD ====================
@@ -1143,6 +1225,7 @@
       const pSales = filterByRange(state.sales, bounds.start, bounds.end);
       const pExps = filterByRange(state.expenses, bounds.start, bounds.end);
       const m = computeMetrics(pSales, pExps);
+      const cumStock = computeCumulativeStockUpTo(bounds.end);
 
       const hero = document.getElementById('heroCard');
       const isProfit = m.netProfit >= 0;
@@ -1151,7 +1234,7 @@
       document.getElementById('heroNetProfit').textContent = fmtMoney(m.netProfit);
       document.getElementById('heroMarginBadge').textContent = `${m.netMargin.toFixed(1)}% Margin`;
       document.getElementById('heroGrossProfit').textContent = fmtMoney(m.grossProfit);
-      document.getElementById('heroQty').textContent = m.totalQty;
+      document.getElementById('heroStockInShop').textContent = fmtMoney(cumStock);
 
       const trendEl = document.getElementById('heroTrend');
       if (periodMode === 'month') {
@@ -1167,13 +1250,15 @@
       } else { trendEl.textContent = ''; }
 
       document.getElementById('kpiSales').textContent = fmtMoney(m.totalSales);
-      document.getElementById('kpiSalesCount').textContent = `${pSales.length} entries`;
-      document.getElementById('kpiPurchase').textContent = fmtMoney(m.totalPurchase);
+      document.getElementById('kpiSalesCount').textContent = `${pSales.filter(s => (Number(s.sellingPrice)||0) > 0).length} sale entries`;
       document.getElementById('kpiCostPrice').textContent = fmtMoney(m.totalCost);
-      const landingExtra = m.totalCost - m.totalPurchase;
-      document.getElementById('kpiLandingDiff').textContent = landingExtra > 0 ? `+${fmtMoney(landingExtra)} landing` : 'Landed cost';
+      document.getElementById('kpiSoldQty').textContent = `${m.totalQty} sold units`;
+      document.getElementById('kpiPurchase').textContent = fmtMoney(m.totalPurchase);
       document.getElementById('kpiExpenses').textContent = fmtMoney(m.totalExpenses);
       document.getElementById('kpiExpensesCount').textContent = `${pExps.length} bills`;
+      document.getElementById('kpiGrossProfit').textContent = fmtMoney(m.grossProfit);
+      document.getElementById('kpiStockCumulative').textContent = fmtMoney(cumStock);
+      document.getElementById('kpiStockPeriod').textContent = `This period: ${m.periodStockDelta >= 0 ? '+' : ''}${fmtMoney(m.periodStockDelta)}`;
 
       renderCategorySummary(pSales);
       renderCharts();
@@ -1187,27 +1272,27 @@
       pSales.forEach(s => {
         const cat = s.category || 'General';
         const qty = Number(s.qty) || 1;
-        if (!map[cat]) map[cat] = { qty: 0, purchase: 0, cost: 0, sales: 0 };
-        map[cat].qty += qty;
+        if (!map[cat]) map[cat] = { purchase: 0, cost: 0, sales: 0 };
         map[cat].purchase += (Number(s.purchaseCost) || 0) * qty;
         map[cat].cost += (Number(s.costPrice) || 0) * qty;
         map[cat].sales += (Number(s.sellingPrice) || 0) * qty;
       });
       const keys = Object.keys(map).sort((a, b) => (map[b].sales - map[b].cost) - (map[a].sales - map[a].cost));
       if (!keys.length) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:16px;">No sales recorded in this period</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:16px;">No entries recorded in this period</td></tr>`;
         return;
       }
       tbody.innerHTML = keys.map(cat => {
         const r = map[cat];
         const gp = r.sales - r.cost;
+        const st = r.purchase - r.cost;
         return `<tr>
           <td><strong>${escapeHTML(cat)}</strong></td>
-          <td>${r.qty}</td>
-          <td>${fmtMoney(r.purchase)}</td>
+          <td class="text-teal">${fmtMoney(r.purchase)}</td>
           <td>${fmtMoney(r.cost)}</td>
-          <td>${fmtMoney(r.sales)}</td>
+          <td class="text-blue">${fmtMoney(r.sales)}</td>
           <td class="${gp >= 0 ? 'text-green' : 'text-red'}" style="font-weight:700;">${fmtMoney(gp)}</td>
+          <td class="text-purple" style="font-weight:600;">${st >= 0 ? '+' : ''}${fmtMoney(st)}</td>
         </tr>`;
       }).join('');
     }
@@ -1217,14 +1302,25 @@
       if (typeof Chart === 'undefined') return;
       const bounds = getSelectedPeriodBounds();
       const y = bounds.year;
-      const isFY = periodMode === 'fy';
-      document.getElementById('barChartYearBadge').textContent = isFY ? `FY ${y}-${String(y + 1).slice(-2)}` : `${y}`;
-      document.getElementById('barChartTitle').textContent = isFY ? 'Financial Year P&L' : '12-Month P&L Overview';
+
+      let startMonthIdx = 0; // 0 = Jan, 1 = Feb (shop_year), 3 = Apr (fy)
+      if (periodMode === 'shop_year') {
+        startMonthIdx = 1;
+        document.getElementById('barChartYearBadge').textContent = `Feb ${y} – Jan ${y + 1}`;
+        document.getElementById('barChartTitle').textContent = 'Shop Year (Feb–Jan) P&L';
+      } else if (periodMode === 'fy') {
+        startMonthIdx = 3;
+        document.getElementById('barChartYearBadge').textContent = `FY ${y}-${String(y + 1).slice(-2)}`;
+        document.getElementById('barChartTitle').textContent = 'Financial Year P&L';
+      } else {
+        document.getElementById('barChartYearBadge').textContent = `${y}`;
+        document.getElementById('barChartTitle').textContent = '12-Month P&L Overview';
+      }
 
       const labels = [], revData = [], costData = [], profitData = [];
       for (let i = 0; i < 12; i++) {
-        const monthIdx = isFY ? (3 + i) % 12 : i;
-        const yr = isFY && monthIdx < 3 ? y + 1 : y;
+        const monthIdx = (startMonthIdx + i) % 12;
+        const yr = (startMonthIdx + i) >= 12 ? y + 1 : y;
         labels.push(SHORT_MONTHS[monthIdx]);
         const prefix = `${yr}-${String(monthIdx + 1).padStart(2, '0')}`;
         const met = computeMetrics(
@@ -1242,8 +1338,8 @@
         data: {
           labels,
           datasets: [
-            { label: 'Sales', data: revData, backgroundColor: 'rgba(37, 99, 235, 0.78)', borderRadius: 4 },
-            { label: 'Total Cost', data: costData, backgroundColor: 'rgba(245, 158, 11, 0.78)', borderRadius: 4 },
+            { label: 'Sales (SP)', data: revData, backgroundColor: 'rgba(37, 99, 235, 0.78)', borderRadius: 4 },
+            { label: 'CP + Exp', data: costData, backgroundColor: 'rgba(245, 158, 11, 0.78)', borderRadius: 4 },
             { label: 'Net P&L', data: profitData, type: 'line', borderColor: '#059669', backgroundColor: 'rgba(5, 150, 105, 0.12)', tension: 0.3, fill: true, pointRadius: 3 }
           ]
         },
@@ -1284,7 +1380,7 @@
       });
     }
 
-    // ==================== SALES LIST & CRUD ====================
+    // ==================== SALES & STOCK LIST / CRUD ====================
     function renderSalesList() {
       const bounds = getSelectedPeriodBounds();
       const q = (document.getElementById('salesSearch').value || '').toLowerCase();
@@ -1293,16 +1389,18 @@
       let list = filterByRange(state.sales, bounds.start, bounds.end).filter(s => {
         const text = `${s.item} ${s.category} ${s.notes || ''}`.toLowerCase();
         if (q && !text.includes(q)) return false;
+        const isStockOnly = (Number(s.purchaseCost) || 0) > 0 && (Number(s.sellingPrice) || 0) === 0 && (Number(s.costPrice) || 0) === 0;
         const gp = ((Number(s.sellingPrice) || 0) - (Number(s.costPrice) || 0)) * (Number(s.qty) || 1);
-        if (filter === 'profit' && gp < 0) return false;
-        if (filter === 'loss' && gp >= 0) return false;
+        if (filter === 'stock') return isStockOnly;
+        if (filter === 'profit') return !isStockOnly && gp >= 0;
+        if (filter === 'loss') return !isStockOnly && gp < 0;
         return true;
       }).sort((a, b) => b.date.localeCompare(a.date));
 
       document.getElementById('salesListSummary').textContent = `${list.length} entries in ${bounds.label}`;
       const container = document.getElementById('salesList');
       if (!list.length) {
-        container.innerHTML = `<div class="empty-state card"><div style="font-size:32px;">📊</div><h3>No sales entries in ${bounds.label}</h3><p>Scan diary photos or tap + to add sales.</p><div style="display:flex;gap:8px;justify-content:center;"><button class="btn btn-purple btn-sm" onclick="openDiaryScanner()">📷 Scan Diary</button><button class="btn btn-primary btn-sm" onclick="openModal('sale')">+ Add Sale</button></div></div>`;
+        container.innerHTML = `<div class="empty-state card"><div style="font-size:32px;">📊</div><h3>No entries in ${bounds.label}</h3><p>Scan diary photos, import Excel, or add sales/stock buys.</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;"><button class="btn btn-purple btn-sm" onclick="openDiaryScanner()">📷 Scan Diary</button><button class="btn btn-teal btn-sm" onclick="openModal('stock')">📦 Stock Buy</button><button class="btn btn-primary btn-sm" onclick="openModal('sale')">+ Add Sale</button></div></div>`;
         return;
       }
 
@@ -1311,27 +1409,31 @@
         const totalSell = (Number(s.sellingPrice) || 0) * qty;
         const totalCost = (Number(s.costPrice) || 0) * qty;
         const totalPurch = (Number(s.purchaseCost) || 0) * qty;
+        const isStockOnly = totalPurch > 0 && totalSell === 0 && totalCost === 0;
         const gp = totalSell - totalCost;
         const margin = totalSell > 0 ? ((gp / totalSell) * 100).toFixed(1) : '0.0';
+
         return `<div class="entry-item">
           <div class="entry-top">
             <div>
               <div class="entry-name">${escapeHTML(s.item)}</div>
               <div class="entry-sub">
                 <span>${s.date}</span>
-                <span class="badge badge-blue">${escapeHTML(s.category || 'General')}</span>
-                <span>Qty: ${qty}</span>
+                <span class="badge ${isStockOnly ? 'badge-teal' : 'badge-blue'}">${escapeHTML(s.category || 'General')}</span>
+                ${!isStockOnly ? `<span>Qty: ${qty}</span>` : ''}
               </div>
             </div>
             <div style="text-align:right;">
-              <div class="${gp >= 0 ? 'text-green' : 'text-red'}" style="font-weight:800;font-size:15px;">${gp >= 0 ? '+' : ''}${fmtMoney(gp)}</div>
-              <span class="badge ${gp >= 0 ? 'badge-green' : 'badge-red'}">${margin}%</span>
+              ${isStockOnly
+                ? `<div class="text-teal" style="font-weight:800;font-size:15px;">+${fmtMoney(totalPurch)}</div><span class="badge badge-teal">📦 Stock Added</span>`
+                : `<div class="${gp >= 0 ? 'text-green' : 'text-red'}" style="font-weight:800;font-size:15px;">${gp >= 0 ? '+' : ''}${fmtMoney(gp)}</div><span class="badge ${gp >= 0 ? 'badge-green' : 'badge-red'}">${margin}% GP</span>`
+              }
             </div>
           </div>
           <div class="entry-nums">
-            <div><span>Purchase</span><strong>${fmtMoney(totalPurch)}</strong></div>
-            <div><span>Cost Price</span><strong>${fmtMoney(totalCost)}</strong></div>
-            <div><span>Selling</span><strong class="text-blue">${fmtMoney(totalSell)}</strong></div>
+            <div><span>Purchase</span><strong class="text-teal">${fmtMoney(totalPurch)}</strong></div>
+            <div><span>Sold CP</span><strong>${fmtMoney(totalCost)}</strong></div>
+            <div><span>Selling SP</span><strong class="text-blue">${fmtMoney(totalSell)}</strong></div>
           </div>
           ${s.notes ? `<div style="font-size:11px;color:var(--text-muted);margin-top:6px;">📝 ${escapeHTML(s.notes)}</div>` : ''}
           <div class="entry-actions">
@@ -1348,10 +1450,15 @@
         document.getElementById('saleId').value = '';
         document.getElementById('saleDate').value = todayISO();
         document.getElementById('saleQty').value = 1;
+        document.getElementById('salePurchaseCost').value = 0;
         document.getElementById('saleModalTitle').textContent = 'Add Sale / P&L Entry';
-        costPriceTouched = false;
         updateSalePreview();
         document.getElementById('saleModal').classList.add('open');
+      } else if (type === 'stock') {
+        document.getElementById('stockForm').reset();
+        document.getElementById('stockDate').value = todayISO();
+        document.getElementById('liveStockTotal').textContent = fmtMoney(0);
+        document.getElementById('stockModal').classList.add('open');
       } else {
         document.getElementById('expenseForm').reset();
         document.getElementById('expId').value = '';
@@ -1362,18 +1469,13 @@
     }
 
     function closeModal(type) {
-      document.getElementById(type === 'sale' ? 'saleModal' : 'expenseModal').classList.remove('open');
+      const map = { sale: 'saleModal', stock: 'stockModal', expense: 'expenseModal' };
+      document.getElementById(map[type]).classList.remove('open');
     }
 
     function openQuickAdd() {
       const activeView = document.querySelector('.view.active').id;
       openModal(activeView === 'view-expenses' ? 'expense' : 'sale');
-    }
-
-    function syncCostPrice() {
-      if (!costPriceTouched) {
-        document.getElementById('saleCostPrice').value = document.getElementById('salePurchaseCost').value;
-      }
     }
 
     function updateSalePreview() {
@@ -1392,6 +1494,32 @@
       mEl.className = `badge ${net >= 0 ? 'badge-green' : 'badge-red'}`;
     }
 
+    function updateStockExprPreview() {
+      const val = evalSumExpression(document.getElementById('stockExpr').value);
+      document.getElementById('liveStockTotal').textContent = fmtMoney(val);
+    }
+
+    function saveStockPurchase(e) {
+      e.preventDefault();
+      const date = document.getElementById('stockDate').value;
+      const desc = document.getElementById('stockDesc').value.trim() || 'Wholesale Stock Purchase';
+      const expr = document.getElementById('stockExpr').value.trim();
+      const amount = evalSumExpression(expr);
+      if (amount <= 0) return showToast('Enter a valid amount');
+      const extraNote = document.getElementById('stockNotes').value.trim();
+      const notes = expr.includes('+') ? `Split: ${expr}${extraNote ? ' | ' + extraNote : ''}` : extraNote;
+
+      state.sales.push({
+        id: uid(), date, item: desc, category: 'Stock Purchase',
+        qty: 1, purchaseCost: amount, costPrice: 0, sellingPrice: 0, notes
+      });
+      persistState();
+      populateYearDropdown();
+      closeModal('stock');
+      renderAll();
+      showToast(`Added ${fmtMoney(amount)} to Stock in Shop!`);
+    }
+
     function saveSale(e) {
       e.preventDefault();
       const id = document.getElementById('saleId').value;
@@ -1400,7 +1528,7 @@
       const category = document.getElementById('saleCategory').value.trim() || 'General';
       const qty = Number(document.getElementById('saleQty').value) || 1;
       const purchaseCost = Number(document.getElementById('salePurchaseCost').value) || 0;
-      const costPrice = Number(document.getElementById('saleCostPrice').value) || purchaseCost;
+      const costPrice = Number(document.getElementById('saleCostPrice').value) || 0;
       const sellingPrice = Number(document.getElementById('saleSellingPrice').value) || 0;
       const extraExpense = Number(document.getElementById('saleExtraExpense').value) || 0;
       const notes = document.getElementById('saleNotes').value.trim();
@@ -1419,6 +1547,7 @@
         }
       }
       persistState();
+      populateYearDropdown();
       closeModal('sale');
       renderAll();
       showToast(id ? 'Entry updated' : 'Sale added');
@@ -1432,19 +1561,18 @@
       document.getElementById('saleItem').value = s.item;
       document.getElementById('saleCategory').value = s.category || 'General';
       document.getElementById('saleQty').value = s.qty || 1;
-      document.getElementById('salePurchaseCost').value = s.purchaseCost;
-      document.getElementById('saleCostPrice').value = s.costPrice;
-      document.getElementById('saleSellingPrice').value = s.sellingPrice;
+      document.getElementById('salePurchaseCost').value = s.purchaseCost ?? 0;
+      document.getElementById('saleCostPrice').value = s.costPrice ?? 0;
+      document.getElementById('saleSellingPrice').value = s.sellingPrice ?? 0;
       document.getElementById('saleExtraExpense').value = '';
       document.getElementById('saleNotes').value = s.notes || '';
-      document.getElementById('saleModalTitle').textContent = 'Edit Sale Entry';
-      costPriceTouched = true;
+      document.getElementById('saleModalTitle').textContent = 'Edit Entry';
       updateSalePreview();
       document.getElementById('saleModal').classList.add('open');
     }
 
     function deleteSale(id) {
-      if (!confirm('Delete this sale entry?')) return;
+      if (!confirm('Delete this entry?')) return;
       state.sales = state.sales.filter(s => s.id !== id);
       persistState();
       renderAll();
@@ -1459,7 +1587,7 @@
 
       const container = document.getElementById('expensesList');
       if (!list.length) {
-        container.innerHTML = `<div class="empty-state card"><div style="font-size:32px;">🧾</div><h3>No extra expenses in ${bounds.label}</h3><p>Log shop rent, electricity, staff wages, or transport charges.</p><button class="btn btn-primary btn-sm" onclick="openModal('expense')">+ Add Expense</button></div>`;
+        container.innerHTML = `<div class="empty-state card"><div style="font-size:32px;">🧾</div><h3>No extra expenses in ${bounds.label}</h3><p>Log shop rent, electricity, staff wages, or monthly fixed expenses.</p><button class="btn btn-primary btn-sm" onclick="openModal('expense')">+ Add Expense</button></div>`;
         return;
       }
       container.innerHTML = list.map(e => `
@@ -1555,16 +1683,9 @@
       showToast(added ? `Added ${added} recurring bill(s)` : 'Recurring bills already applied');
     }
 
-    // ==================== DIARY PHOTO SCANNER (MULTI-PAGE GEMINI VISION) ====================
-    function openDiaryScanner() {
-      switchView('import');
-      switchImportTab('diary');
-    }
-
-    function openFileImporter() {
-      switchView('import');
-      switchImportTab('file');
-    }
+    // ==================== DIARY PHOTO SCANNER ====================
+    function openDiaryScanner() { switchView('import'); switchImportTab('diary'); }
+    function openFileImporter() { switchView('import'); switchImportTab('file'); }
 
     function switchImportTab(tab) {
       document.getElementById('tabBtnDiary').classList.toggle('active', tab === 'diary');
@@ -1607,14 +1728,8 @@
       for (const f of files) {
         try {
           const compressed = await compressImageFile(f);
-          diaryQueue.push({
-            id: uid(),
-            name: f.name,
-            dataUrl: compressed.dataUrl,
-            base64: compressed.base64,
-            status: 'Ready'
-          });
-        } catch (err) { console.error('Image load fail', err); }
+          diaryQueue.push({ id: uid(), name: f.name, dataUrl: compressed.dataUrl, base64: compressed.base64, status: 'Ready' });
+        } catch (err) { console.error(err); }
       }
       renderDiaryQueue();
     }
@@ -1639,15 +1754,8 @@
       document.getElementById('photoModal').classList.add('open');
     }
 
-    function removeDiaryPhoto(id) {
-      diaryQueue = diaryQueue.filter(x => x.id !== id);
-      renderDiaryQueue();
-    }
-
-    function clearDiaryQueue() {
-      diaryQueue = [];
-      renderDiaryQueue();
-    }
+    function removeDiaryPhoto(id) { diaryQueue = diaryQueue.filter(x => x.id !== id); renderDiaryQueue(); }
+    function clearDiaryQueue() { diaryQueue = []; renderDiaryQueue(); }
 
     async function callGeminiVision(apiKey, base64Jpeg, promptText) {
       const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
@@ -1655,15 +1763,9 @@
       for (const model of models) {
         try {
           const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              contents: [{
-                parts: [
-                  { text: promptText },
-                  { inline_data: { mime_type: 'image/jpeg', data: base64Jpeg } }
-                ]
-              }],
+              contents: [{ parts: [{ text: promptText }, { inline_data: { mime_type: 'image/jpeg', data: base64Jpeg } }] }],
               generationConfig: { temperature: 0.1 }
             })
           });
@@ -1671,9 +1773,7 @@
           if (data.error) { lastErr = data.error.message || 'API error'; continue; }
           const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
           if (text) return text;
-        } catch (err) {
-          lastErr = err.message;
-        }
+        } catch (err) { lastErr = err.message; }
       }
       throw new Error(lastErr || 'Gemini Vision request failed');
     }
@@ -1721,17 +1821,17 @@
 CRITICAL RULES:
 1. COLUMNS: Left side = Item Name (sometimes with a leading count like "2 पेड", "2 रबर", "2 पेन्ट"). Middle numeric column = Cost Price (CP) in INR. Right numeric column = Selling Price (SP) in INR.
 2. HANDWRITTEN DATES ONLY: Use handwritten date headers like "3-9-26" -> "2026-09-03" or "4-9-26" -> "2026-09-04" (DD-MM-YY Indian format). COMPLETELY IGNORE printed diary dates like "16 Friday OCTOBER", "17 Saturday", "2020". If items at the top of the page continue before a new handwritten date appears, assign them "${lastDetectedDate}". If a new handwritten date appears halfway down the page, switch to that new date for all rows below it!
-3. BRACKETED / GROUPED SALES (> or }): Often 2 to 7 consecutive items have individual Cost Prices on the left, joined by a bracket ">" pointing to ONE combined Selling Price on the right (e.g. Saree CP 80 + Saree CP 160 -> SP 500). Combine each bracketed group into ONE JSON item where:
-   - item = combined names (e.g. "Saree + Saree" or "Shirt Piece (x2) + Saree + Pant + Earrings + Blouse + Jacket")
+3. BRACKETED / GROUPED SALES (>): Often 2 to 7 consecutive items have individual Cost Prices on the left, joined by a bracket ">" pointing to ONE combined Selling Price on the right (e.g. Saree CP 80 + Saree CP 160 -> SP 500). Combine each bracketed group into ONE JSON item where:
+   - item = combined names
    - qty = 1
    - costPrice = EXACT SUM of all CPs in that bracket (e.g. 80 + 160 = 240)
    - sellingPrice = that combined SP (e.g. 500)
    - notes = "Grouped CP: 80+160"
-4. CROSSED-OUT LINES: COMPLETELY SKIP any line that has a strike-through / cancel line drawn across it.
+4. CROSSED-OUT LINES: COMPLETELY SKIP any line with a strike-through / cancel line drawn across it.
 5. DAY TOTAL / SUM ROWS: Sometimes there is a horizontal line with day totals written underneath (e.g. "2497   4856"). DO NOT include total rows in "items"! Instead put them in "writtenTotals": [{"date":"YYYY-MM-DD","cp":2497,"sp":4856}].
 6. ITEM NAMING: ${langRule}
 7. CATEGORIES: Pick best fit from: "Sarees", "Apparel", "Kids Wear", "Imitation Jewelry", "Blouse & Dress Material", "Undergarments", "General".
-8. QUANTITY RULE: For single rows like "2 Pant | 200 | 350", 200 is usually total CP for both and 350 is total SP for both — keep qty=1 and put "(2 pcs)" in item name so total CP and SP are NEVER accidentally doubled!
+8. QUANTITY RULE: For single rows like "2 Pant | 200 | 350", 200 is total CP for both and 350 is total SP for both — keep qty=1 and put "(2 pcs)" in item name so total CP and SP are NEVER doubled!
 
 Return STRICTLY valid JSON ONLY (no markdown fences, no commentary):
 {
@@ -1765,15 +1865,14 @@ Return STRICTLY valid JSON ONLY (no markdown fences, no commentary):
             if (cp <= 0 && sp <= 0) return;
             const d = normalizeDate(it.date || lastDetectedDate);
             lastDetectedDate = d;
+            // Diary sales are sold FROM existing shop stock, so purchaseCost = 0!
             importParsedRecords.push({
-              _checked: true,
-              _type: 'sales',
-              _page: i + 1,
+              _checked: true, _type: 'sales', _page: i + 1,
               date: d,
               item: String(it.item || 'Diary Item').trim(),
               category: String(it.category || 'General').trim(),
               qty: 1,
-              purchaseCost: cp,
+              purchaseCost: 0,
               costPrice: cp,
               sellingPrice: sp,
               extraExpense: 0,
@@ -1853,10 +1952,14 @@ Return STRICTLY valid JSON ONLY (no markdown fences, no commentary):
       buildColumnMapper();
       rebuildImportPreview();
       document.getElementById('importPreviewCard').style.display = 'block';
-      showToast(`Loaded ${rows.length} rows from Excel`);
+      showToast(`Loaded ${rows.length} rows from "${sheetName}"`);
     }
 
     function guessCol(headers, keywords) {
+      for (const kw of keywords) {
+        const hit = headers.find(h => h.toLowerCase().replace(/[^a-z0-9]/g, '') === kw);
+        if (hit) return hit;
+      }
       for (const kw of keywords) {
         const hit = headers.find(h => h.toLowerCase().replace(/[^a-z0-9]/g, '').includes(kw));
         if (hit) return hit;
@@ -1871,10 +1974,10 @@ Return STRICTLY valid JSON ONLY (no markdown fences, no commentary):
         { id: 'map_item', label: 'Item / Product', guess: ['item', 'product', 'name', 'desc', 'particular'] },
         { id: 'map_category', label: 'Category', guess: ['category', 'cat', 'type', 'group'] },
         { id: 'map_qty', label: 'Quantity', guess: ['qty', 'quantity', 'pcs', 'units'] },
-        { id: 'map_purchase', label: 'Purchase Cost', guess: ['purchase', 'buy', 'supplier'] },
-        { id: 'map_cost', label: 'Cost Price (CP)', guess: ['costprice', 'landed', 'cp', 'cost'] },
-        { id: 'map_selling', label: 'Selling Price (SP)', guess: ['selling', 'sale', 'sp', 'price', 'amount'] },
-        { id: 'map_extra', label: 'Extra Expense', guess: ['extra', 'expense', 'overhead'] }
+        { id: 'map_purchase', label: 'Purchase Cost', guess: ['purchasecost', 'purchase', 'buy', 'supplier'] },
+        { id: 'map_cost', label: 'Cost Price (CP)', guess: ['costprice', 'soldcp', 'cp', 'landed'] },
+        { id: 'map_selling', label: 'Selling Price (SP)', guess: ['sellingprice', 'selling', 'sale', 'sp', 'revenue'] },
+        { id: 'map_extra', label: 'Extra Expense', guess: ['extraexpense', 'extra', 'expense', 'overhead'] }
       ] : [
         { id: 'map_date', label: 'Date', guess: ['date', 'day'] },
         { id: 'map_title', label: 'Expense Title', guess: ['title', 'expense', 'desc', 'item', 'name'] },
@@ -1933,33 +2036,38 @@ Return STRICTLY valid JSON ONLY (no markdown fences, no commentary):
         const cCost = document.getElementById('map_cost').value;
         const cSell = document.getElementById('map_selling').value;
         const cExtra = document.getElementById('map_extra').value;
+        const cNotes = guessCol(importHeaders, ['notes', 'note', 'remark']);
 
         importParsedRecords = importRawRows.map((row, idx) => {
+          // FIXED: Preserve explicit 0 in Purchase Cost (e.g., April 2025 = 0!)
           const purchaseCost = cPurch ? parseNum(row[cPurch]) : 0;
-          const costPrice = cCost ? (parseNum(row[cCost]) || purchaseCost) : purchaseCost;
+          const costPrice = cCost ? parseNum(row[cCost]) : 0;
           const sellingPrice = cSell ? parseNum(row[cSell]) : 0;
           const extraExpense = cExtra ? parseNum(row[cExtra]) : 0;
+          const noteVal = cNotes ? String(row[cNotes] || '').trim() : '';
           return {
             _checked: true, _type: 'sales',
             date: normalizeDate(cDate ? row[cDate] : ''),
             item: String(cItem ? row[cItem] : `Imported Row ${idx + 1}`).trim() || `Item ${idx + 1}`,
             category: String(cCat ? row[cCat] : 'General').trim() || 'General',
             qty: cQty ? (parseNum(row[cQty]) || 1) : 1,
-            purchaseCost: purchaseCost || costPrice,
-            costPrice, sellingPrice, extraExpense, notes: 'Excel Import'
+            purchaseCost, costPrice, sellingPrice, extraExpense,
+            notes: noteVal || 'Excel Import'
           };
-        }).filter(r => r.sellingPrice > 0 || r.costPrice > 0 || r.extraExpense > 0);
+        }).filter(r => r.sellingPrice > 0 || r.costPrice > 0 || r.purchaseCost > 0 || r.extraExpense > 0);
       } else {
         const cDate = document.getElementById('map_date').value;
         const cTitle = document.getElementById('map_title').value;
         const cCat = document.getElementById('map_category').value;
         const cAmt = document.getElementById('map_amount').value;
+        const cNotes = guessCol(importHeaders, ['notes', 'note', 'remark']);
         importParsedRecords = importRawRows.map((row, idx) => ({
           _checked: true, _type: 'expenses',
           date: normalizeDate(cDate ? row[cDate] : ''),
           title: String(cTitle ? row[cTitle] : `Expense ${idx + 1}`).trim() || `Expense ${idx + 1}`,
           category: String(cCat ? row[cCat] : 'Misc').trim() || 'Misc',
-          amount: cAmt ? parseNum(row[cAmt]) : 0
+          amount: cAmt ? parseNum(row[cAmt]) : 0,
+          notes: cNotes ? String(row[cNotes] || '').trim() : 'Excel Import'
         })).filter(r => r.amount > 0);
       }
       renderImportTable();
@@ -1976,7 +2084,7 @@ Return STRICTLY valid JSON ONLY (no markdown fences, no commentary):
           showToast('Analyzing PDF with Gemini AI...');
           const b64 = arrayBufferToBase64(arrayBuf);
           const prompt = target === 'sales'
-            ? `Extract all shop product sales or invoice line items from this PDF into a JSON array ONLY. Each object: date (YYYY-MM-DD, use "${todayISO()}" if missing), item (string), category (string), qty (number), purchaseCost (number), costPrice (number), sellingPrice (number), extraExpense (number).`
+            ? `Extract all shop product sales or invoice line items from this PDF into a JSON array ONLY. Each object: date (YYYY-MM-DD, use "${todayISO()}" if missing), item (string), category (string), qty (number), purchaseCost (number, 0 if regular sale), costPrice (number), sellingPrice (number), extraExpense (number).`
             : `Extract all shop expenses/bills from this PDF into a JSON array ONLY. Each object: date (YYYY-MM-DD, use "${todayISO()}" if missing), title (string), category (string), amount (number).`;
 
           const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
@@ -1987,7 +2095,7 @@ Return STRICTLY valid JSON ONLY (no markdown fences, no commentary):
           const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
           const jsonMatch = txt.match(/\[[\s\S]*\]/);
           if (jsonMatch) {
-            importParsedRecords = JSON.parse(jsonMatch[0]).map(r => Object.assign({ _checked: true, _type: target, qty: 1, notes: 'PDF AI' }, r));
+            importParsedRecords = JSON.parse(jsonMatch[0]).map(r => Object.assign({ _checked: true, _type: target, qty: 1, purchaseCost: 0, extraExpense: 0, notes: 'PDF AI' }, r));
             renderImportTable();
             document.getElementById('importPreviewCard').style.display = 'block';
             showToast(`AI extracted ${importParsedRecords.length} rows!`);
@@ -1996,7 +2104,6 @@ Return STRICTLY valid JSON ONLY (no markdown fences, no commentary):
         } catch (e) { console.error(e); }
       }
 
-      // Offline digital PDF fallback
       let fullText = '';
       if (window.pdfjsLib) {
         try {
@@ -2031,9 +2138,9 @@ Return STRICTLY valid JSON ONLY (no markdown fences, no commentary):
         if (target === 'sales') {
           let costPrice = nums.length >= 2 ? nums[0] : 0;
           let sellingPrice = nums.length >= 2 ? nums[nums.length - 1] : nums[0];
-          importParsedRecords.push({ _checked: true, _type: 'sales', date, item: label, category: 'PDF Import', qty: 1, purchaseCost: costPrice, costPrice, sellingPrice, extraExpense: 0, notes: 'PDF' });
+          importParsedRecords.push({ _checked: true, _type: 'sales', date, item: label, category: 'PDF Import', qty: 1, purchaseCost: 0, costPrice, sellingPrice, extraExpense: 0, notes: 'PDF' });
         } else {
-          importParsedRecords.push({ _checked: true, _type: 'expenses', date, title: label, category: 'Misc', amount: nums[nums.length - 1] });
+          importParsedRecords.push({ _checked: true, _type: 'expenses', date, title: label, category: 'Misc', amount: nums[nums.length - 1], notes: 'PDF' });
         }
       });
       renderImportTable();
@@ -2056,24 +2163,25 @@ Return STRICTLY valid JSON ONLY (no markdown fences, no commentary):
       document.getElementById('importRowCount').textContent = `${sel.length} of ${importParsedRecords.length} rows selected`;
 
       if (isSales) {
-        let sumCP = 0, sumSP = 0, sumExtra = 0;
+        let sumPurch = 0, sumCP = 0, sumSP = 0, sumExtra = 0;
         sel.forEach(r => {
           const q = Number(r.qty) || 1;
+          sumPurch += (Number(r.purchaseCost) || 0) * q;
           sumCP += (Number(r.costPrice) || 0) * q;
           sumSP += (Number(r.sellingPrice) || 0) * q;
           sumExtra += Number(r.extraExpense) || 0;
         });
         const prof = sumSP - sumCP - sumExtra;
+        document.getElementById('impSumPurch').textContent = fmtMoney(sumPurch);
         document.getElementById('impSumCP').textContent = fmtMoney(sumCP);
         document.getElementById('impSumSP').textContent = fmtMoney(sumSP);
         const pEl = document.getElementById('impSumProfit');
         pEl.textContent = fmtMoney(prof);
         pEl.className = prof >= 0 ? 'text-green' : 'text-red';
 
-        // Diary handwritten totals checksum verification
         const vBox = document.getElementById('diaryVerifyBox');
         if (diaryWrittenTotals.length) {
-          const checks = diaryWrittenTotals.map(wt => {
+          vBox.innerHTML = diaryWrittenTotals.map(wt => {
             const dayRows = sel.filter(r => r.date === wt.date);
             const calcCP = dayRows.reduce((a, r) => a + (Number(r.costPrice) || 0) * (Number(r.qty) || 1), 0);
             const calcSP = dayRows.reduce((a, r) => a + (Number(r.sellingPrice) || 0) * (Number(r.qty) || 1), 0);
@@ -2086,11 +2194,8 @@ Return STRICTLY valid JSON ONLY (no markdown fences, no commentary):
               SP: Scanned <strong>${fmtMoney(calcSP)}</strong> vs Diary <strong>${fmtMoney(wt.sp)}</strong> ${spDiff !== 0 ? `(diff ${spDiff > 0 ? '+' : ''}${spDiff})` : '✓'}
             </div>`;
           }).join('');
-          vBox.innerHTML = checks;
           vBox.style.display = 'block';
-        } else {
-          vBox.style.display = 'none';
-        }
+        } else { vBox.style.display = 'none'; }
       } else {
         document.getElementById('diaryVerifyBox').style.display = 'none';
       }
@@ -2101,11 +2206,9 @@ Return STRICTLY valid JSON ONLY (no markdown fences, no commentary):
       if (!rec) return;
       if (['qty', 'costPrice', 'sellingPrice', 'purchaseCost', 'extraExpense', 'amount'].includes(field)) {
         rec[field] = parseNum(value);
-        if (field === 'costPrice' && importSourceMode === 'diary') rec.purchaseCost = rec.costPrice;
       } else {
         rec[field] = value;
       }
-      // Update row P&L cell in place without losing input focus
       const pnlCell = document.getElementById(`imp_pnl_${idx}`);
       if (pnlCell && rec._type === 'sales') {
         const gp = ((rec.sellingPrice - rec.costPrice) * (rec.qty || 1)) - (rec.extraExpense || 0);
@@ -2124,7 +2227,7 @@ Return STRICTLY valid JSON ONLY (no markdown fences, no commentary):
           qty: 1, purchaseCost: 0, costPrice: 0, sellingPrice: 0, extraExpense: 0, notes: 'Manual add'
         });
       } else {
-        importParsedRecords.push({ _checked: true, _type: 'expenses', date: lastDate, title: '', category: 'Misc', amount: 0 });
+        importParsedRecords.push({ _checked: true, _type: 'expenses', date: lastDate, title: '', category: 'Misc', amount: 0, notes: '' });
       }
       renderImportTable();
     }
@@ -2135,17 +2238,18 @@ Return STRICTLY valid JSON ONLY (no markdown fences, no commentary):
       const tbody = document.getElementById('importPreviewBody');
 
       if (target === 'sales') {
-        thead.innerHTML = `<tr><th>✓</th><th>Date</th><th>Item Name</th><th>Category</th><th>CP (₹)</th><th>SP (₹)</th><th>P&amp;L</th></tr>`;
+        thead.innerHTML = `<tr><th>✓</th><th>Date</th><th>Item Name</th><th>Purchase (₹)</th><th>CP (₹)</th><th>SP (₹)</th><th>Extra Exp</th><th>Net P&amp;L</th></tr>`;
         tbody.innerHTML = importParsedRecords.map((r, i) => {
-          const gp = ((r.sellingPrice - r.costPrice) * (r.qty || 1)) - (r.extraExpense || 0);
+          const net = ((r.sellingPrice - r.costPrice) * (r.qty || 1)) - (r.extraExpense || 0);
           return `<tr>
             <td><input type="checkbox" ${r._checked ? 'checked' : ''} onchange="importParsedRecords[${i}]._checked=this.checked; updateImportTotalsUI();" /></td>
             <td><input type="date" class="cell-in cell-date" value="${escapeHTML(r.date)}" onchange="updateImportCell(${i},'date',this.value)" /></td>
             <td><input type="text" class="cell-in cell-item" value="${escapeHTML(r.item)}" oninput="updateImportCell(${i},'item',this.value)" title="${escapeHTML(r.notes || '')}" /></td>
-            <td><input type="text" class="cell-in cell-cat" value="${escapeHTML(r.category)}" oninput="updateImportCell(${i},'category',this.value)" /></td>
-            <td><input type="number" class="cell-in cell-num" value="${r.costPrice}" oninput="updateImportCell(${i},'costPrice',this.value)" /></td>
-            <td><input type="number" class="cell-in cell-num" value="${r.sellingPrice}" oninput="updateImportCell(${i},'sellingPrice',this.value)" /></td>
-            <td id="imp_pnl_${i}" class="${gp >= 0 ? 'text-green' : 'text-red'}" style="font-weight:700;">${fmtMoney(gp)}</td>
+            <td><input type="number" class="cell-in cell-num" value="${r.purchaseCost ?? 0}" oninput="updateImportCell(${i},'purchaseCost',this.value)" /></td>
+            <td><input type="number" class="cell-in cell-num" value="${r.costPrice ?? 0}" oninput="updateImportCell(${i},'costPrice',this.value)" /></td>
+            <td><input type="number" class="cell-in cell-num" value="${r.sellingPrice ?? 0}" oninput="updateImportCell(${i},'sellingPrice',this.value)" /></td>
+            <td><input type="number" class="cell-in cell-num" value="${r.extraExpense ?? 0}" oninput="updateImportCell(${i},'extraExpense',this.value)" /></td>
+            <td id="imp_pnl_${i}" class="${net >= 0 ? 'text-green' : 'text-red'}" style="font-weight:700;">${fmtMoney(net)}</td>
           </tr>`;
         }).join('');
       } else {
@@ -2165,51 +2269,94 @@ Return STRICTLY valid JSON ONLY (no markdown fences, no commentary):
       const selected = importParsedRecords.filter(r => r._checked);
       if (!selected.length) return showToast('Select at least one row');
 
-      let salesAdded = 0, expAdded = 0;
-      let latestDate = '';
+      const replaceDupes = document.getElementById('replaceDuplicatesChk').checked;
+      let salesAdded = 0, expAdded = 0, latestDate = '';
+
       selected.forEach(r => {
-        if (r.date && r.date > latestDate) latestDate = r.date;
+        const dt = r.date || todayISO();
+        if (dt > latestDate) latestDate = dt;
+
         if (r._type === 'sales') {
-          state.sales.push({
+          const itemName = r.item || 'Shop Item';
+          const newRec = {
             id: uid(),
-            date: r.date || todayISO(),
-            item: r.item || 'Shop Item',
+            date: dt,
+            item: itemName,
             category: r.category || 'General',
             qty: Number(r.qty) || 1,
-            purchaseCost: Number(r.purchaseCost) || Number(r.costPrice) || 0,
+            purchaseCost: Number(r.purchaseCost) || 0, // FIXED: 0 stays 0!
             costPrice: Number(r.costPrice) || 0,
             sellingPrice: Number(r.sellingPrice) || 0,
             notes: r.notes || 'Imported'
-          });
+          };
+
+          if (replaceDupes) {
+            const existIdx = state.sales.findIndex(s => s.date === dt && s.item === itemName);
+            if (existIdx !== -1) {
+              newRec.id = state.sales[existIdx].id;
+              state.sales[existIdx] = newRec;
+            } else {
+              state.sales.push(newRec);
+            }
+          } else {
+            state.sales.push(newRec);
+          }
           salesAdded++;
+
           if (Number(r.extraExpense) > 0) {
-            state.expenses.push({
-              id: uid(), date: r.date || todayISO(), title: `Extra Expense — ${r.item}`,
-              category: 'Misc', amount: Number(r.extraExpense), recurring: false, notes: 'Imported with sale'
-            });
+            const expTitle = `Extra Expense — ${itemName}`;
+            const expRec = {
+              id: uid(), date: dt, title: expTitle, category: 'Misc',
+              amount: Number(r.extraExpense), recurring: false, notes: 'Imported with sale'
+            };
+            if (replaceDupes) {
+              const eIdx = state.expenses.findIndex(e => e.date === dt && e.title === expTitle);
+              if (eIdx !== -1) {
+                expRec.id = state.expenses[eIdx].id;
+                state.expenses[eIdx] = expRec;
+              } else {
+                state.expenses.push(expRec);
+              }
+            } else {
+              state.expenses.push(expRec);
+            }
             expAdded++;
           }
         } else {
-          state.expenses.push({
-            id: uid(), date: r.date || todayISO(), title: r.title || 'Expense',
-            category: r.category || 'Misc', amount: Number(r.amount) || 0, recurring: false, notes: 'Imported'
-          });
+          const title = r.title || 'Expense';
+          const expRec = {
+            id: uid(), date: dt, title, category: r.category || 'Misc',
+            amount: Number(r.amount) || 0, recurring: false, notes: r.notes || 'Imported'
+          };
+          if (replaceDupes) {
+            const eIdx = state.expenses.findIndex(e => e.date === dt && e.title === title);
+            if (eIdx !== -1) {
+              expRec.id = state.expenses[eIdx].id;
+              state.expenses[eIdx] = expRec;
+            } else {
+              state.expenses.push(expRec);
+            }
+          } else {
+            state.expenses.push(expRec);
+          }
           expAdded++;
         }
       });
 
-      // Automatically jump dashboard month/year to the imported data's month so user sees their P&L right away!
+      persistState();
+      populateYearDropdown();
+
+      // Jump dashboard to imported data's period
       if (latestDate && /^\d{4}-\d{2}-\d{2}$/.test(latestDate)) {
         const [iy, im] = latestDate.split('-').map(Number);
-        const ySel = document.getElementById('yearSelect');
-        if (!Array.from(ySel.options).some(o => Number(o.value) === iy)) {
-          ySel.insertAdjacentHTML('beforeend', `<option value="${iy}">${iy}</option>`);
+        if (periodMode === 'shop_year') {
+          document.getElementById('yearSelect').value = im === 1 ? iy - 1 : iy;
+        } else {
+          document.getElementById('yearSelect').value = iy;
+          document.getElementById('monthSelect').value = im - 1;
         }
-        ySel.value = iy;
-        document.getElementById('monthSelect').value = im - 1;
       }
 
-      persistState();
       clearImport();
       clearDiaryQueue();
       document.getElementById('scanProgressWrap').classList.remove('show');
@@ -2230,8 +2377,8 @@ Return STRICTLY valid JSON ONLY (no markdown fences, no commentary):
       if (typeof XLSX === 'undefined') return showToast('Excel library offline');
       const today = todayISO();
       const sample = [
-        { Date: today, Item: 'Banarasi Silk Saree', Category: 'Sarees', Qty: 1, 'Purchase Cost': 1200, 'Cost Price': 1280, 'Selling Price': 1950, 'Extra Expense': 50 },
-        { Date: today, Item: 'Cotton Kurti Set', Category: 'Apparel', Qty: 1, 'Purchase Cost': 450, 'Cost Price': 480, 'Selling Price': 799, 'Extra Expense': 0 }
+        { Date: today, Item: 'Banarasi Silk Saree', Category: 'Sarees', Qty: 1, 'Purchase Cost': 0, 'Cost Price': 1280, 'Selling Price': 1950, 'Extra Expense': 0 },
+        { Date: today, Item: 'Wholesale Stock Shopping', Category: 'Stock Purchase', Qty: 1, 'Purchase Cost': 25000, 'Cost Price': 0, 'Selling Price': 0, 'Extra Expense': 0 }
       ];
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(sample), 'Shop_PnL_Sample');
@@ -2246,17 +2393,20 @@ Return STRICTLY valid JSON ONLY (no markdown fences, no commentary):
       const pSales = filterByRange(state.sales, bounds.start, bounds.end);
       const pExps = filterByRange(state.expenses, bounds.start, bounds.end);
       const m = computeMetrics(pSales, pExps);
+      const cumStock = computeCumulativeStockUpTo(bounds.end);
 
       const summarySheet = [
         { Metric: 'Shop Name', Value: state.settings.shopName },
         { Metric: 'Period', Value: bounds.label },
         { Metric: 'Total Sales (SP)', Value: m.totalSales },
-        { Metric: 'Total Purchase Cost', Value: m.totalPurchase },
-        { Metric: 'Total Cost Price (CP)', Value: m.totalCost },
-        { Metric: 'Gross Profit', Value: m.grossProfit },
+        { Metric: 'Total Cost Price (Sold CP)', Value: m.totalCost },
+        { Metric: 'Total Purchase Cost (Stock Bought)', Value: m.totalPurchase },
+        { Metric: 'Gross Profit (SP - CP)', Value: m.grossProfit },
         { Metric: 'Total Extra Expenses', Value: m.totalExpenses },
         { Metric: 'Net Profit / Loss', Value: m.netProfit },
-        { Metric: 'Net Margin (%)', Value: Number(m.netMargin.toFixed(2)) }
+        { Metric: 'Net Margin (%)', Value: Number(m.netMargin.toFixed(2)) },
+        { Metric: 'Period Stock Change (Purchase - CP)', Value: m.periodStockDelta },
+        { Metric: 'Cumulative Stock in Shop (All-Time)', Value: cumStock }
       ];
       const salesSheet = pSales.map(s => {
         const qty = Number(s.qty) || 1;
@@ -2271,9 +2421,9 @@ Return STRICTLY valid JSON ONLY (no markdown fences, no commentary):
 
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(summarySheet), 'P&L Summary');
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(salesSheet.length ? salesSheet : [{ Info: 'No sales' }]), 'Sales');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(salesSheet.length ? salesSheet : [{ Info: 'No entries' }]), 'Sales_and_Stock');
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(expSheet.length ? expSheet : [{ Info: 'No expenses' }]), 'Extra Expenses');
-      XLSX.writeFile(wb, `Shop-PnL-${bounds.label.replace(/\s+/g, '-')}.xlsx`);
+      XLSX.writeFile(wb, `Shop-PnL-${bounds.label.replace(/[\s–]+/g, '-')}.xlsx`);
       showToast('Excel P&L Report exported');
     }
 
@@ -2296,6 +2446,7 @@ Return STRICTLY valid JSON ONLY (no markdown fences, no commentary):
           if (!Array.isArray(parsed.sales) || !Array.isArray(parsed.expenses)) throw new Error('Invalid');
           state = parsed;
           persistState();
+          populateYearDropdown();
           syncSettingsUI();
           renderAll();
           showToast('Backup restored');
@@ -2342,33 +2493,11 @@ Return STRICTLY valid JSON ONLY (no markdown fences, no commentary):
         if (data.shopName) state.settings.shopName = data.shopName;
         if (data.currency) state.settings.currency = data.currency;
         persistState();
+        populateYearDropdown();
         syncSettingsUI();
         renderAll();
         showToast('Synced latest data from Cloud!');
       } catch (e) { showToast('Cloud pull failed — check Firebase URL'); }
-    }
-
-    function loadDemoData() {
-      const now = new Date();
-      const y = now.getFullYear(), m = now.getMonth();
-      const mkDate = (mo, day) => {
-        const d = new Date(y, m + mo, day);
-        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-      };
-      state.sales = [
-        { id: uid(), date: mkDate(0, 3), item: 'Kurti', category: 'Apparel', qty: 1, purchaseCost: 250, costPrice: 250, sellingPrice: 500, notes: 'Diary sample' },
-        { id: uid(), date: mkDate(0, 3), item: 'Suit Salwar', category: 'Apparel', qty: 1, purchaseCost: 170, costPrice: 170, sellingPrice: 320, notes: '' },
-        { id: uid(), date: mkDate(0, 3), item: 'Saree + Saree (Grouped)', category: 'Sarees', qty: 1, purchaseCost: 240, costPrice: 240, sellingPrice: 500, notes: 'Grouped CP: 80+160' },
-        { id: uid(), date: mkDate(0, 3), item: 'Mangalsutra (x3 Grouped)', category: 'Imitation Jewelry', qty: 1, purchaseCost: 164, costPrice: 164, sellingPrice: 350, notes: 'Grouped CP: 70+64+30' },
-        { id: uid(), date: mkDate(-1, 10), item: 'Designer Sarees Batch', category: 'Sarees', qty: 4, purchaseCost: 1100, costPrice: 1150, sellingPrice: 1850, notes: '' }
-      ];
-      state.expenses = [
-        { id: uid(), date: mkDate(0, 1), title: 'Shop Rent', category: 'Rent', amount: 8500, recurring: true, notes: '' },
-        { id: uid(), date: mkDate(0, 5), title: 'Electricity Bill', category: 'Electricity', amount: 1800, recurring: true, notes: '' }
-      ];
-      persistState();
-      renderAll();
-      showToast('Sample data loaded');
     }
 
     function clearAllData() {
