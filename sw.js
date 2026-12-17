@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shop-pnl-cache-v2';
+const CACHE_NAME = 'shop-pnl-cache-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -24,10 +24,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
-  // Always bypass cache for external API calls (Gemini / Firebase)
   if (url.origin !== self.location.origin) return;
 
-  // Network-first strategy so new GitHub commits load immediately when online
   event.respondWith(
     fetch(event.request)
       .then((response) => {
